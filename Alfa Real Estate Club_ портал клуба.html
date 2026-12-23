@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alfa Real Estate Club: портал клуба</title>
+<meta name="claude:search" content="Кликабельный прототип портала закрытого клуба инвестиционных консультантов. Участник видит свой уровень, шкалу спринта из восьми ступеней, таблицу годовой лиги, привилегии, витрину призов за баллы, обучение, менторство и события. Светлый интерфейс в палитре клуба с переключателем демо-ролей: вне клуба, Bronze, Silver, Gold. Все данные вымышленные.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Палитра клуба: тёплый белый как фон, графит как тёмная база (рельс, карта участника, текст), бордо как акцент главного действия. */
+:root{
+  --ink:#F4F0E8; --panel:#ffffff; --panel2:#F8F5EF; --raise:#E6DFD5;
+  --line:rgba(43,43,41,.12); --line2:rgba(43,43,41,.24);
+  --text:#2B2B29; --muted:#6f6b64; --faint:#9a968f;
+  --champ:#2B2B29; --champ-ink:#F4F0E8; --club:#7B2434; --red:#7B2434; --ok:#1d8a4e;
+  --bronze:#a8703d; --silver:#7f8792; --gold:#b8902f; --platinum:#3f97a6;
+  --display:"Onest","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"Onest","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--ink);color:var(--text);font:400 16px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);font-weight:600;margin:0;text-wrap:balance;letter-spacing:-.015em}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--champ);outline-offset:2px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.app{display:grid;grid-template-columns:248px 1fr;min-height:100%}
+.rail{--text:#F4F0E8;--muted:#C9C0B5;--faint:#9a968f;--panel:#3A3A37;--raise:#4a4a47;--line:rgba(244,240,232,.14);--line2:rgba(244,240,232,.28);color:var(--text);background:#2B2B29;border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:22px;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 8px}
+.mono{width:38px;height:38px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;font:600 20px/1 var(--display);color:var(--champ)}
+.brand b{display:block;font:600 13px/1.2 var(--body);letter-spacing:.1em;text-transform:uppercase}
+.brand span{font-size:11px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav hr{border:0;height:1px;background:var(--line);margin:10px 10px}
+.nav small{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);padding:10px 10px 6px}
+.nav a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 10px;border-radius:10px;text-decoration:none;color:var(--muted);font-weight:500}
+.nav a:hover{color:var(--text);background:var(--panel)}
+.nav a.on{color:var(--champ-ink);background:var(--champ)}
+.nav a i{font-style:normal;font-size:11px;padding:1px 7px;border-radius:20px;background:var(--raise);color:var(--muted)}
+.nav a.on i{background:rgba(0,0,0,.14);color:var(--champ-ink)}
+.rail .foot{margin-top:auto;font-size:13px;color:var(--faint);padding:0 10px;line-height:1.45}
+.top{display:flex;align-items:center;gap:14px;padding:14px 28px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(244,240,232,.94);backdrop-filter:blur(10px);z-index:20;flex-wrap:wrap}
+.burger{display:none;background:none;border:1px solid var(--line2);border-radius:10px;padding:7px 10px}
+.search{flex:1;min-width:180px;position:relative}
+.search input{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;color:var(--text);font:inherit}
+.search input::placeholder{color:var(--faint)}
+.sres{position:absolute;left:0;right:0;top:46px;background:var(--panel2);border:1px solid var(--line2);border-radius:12px;padding:6px;display:none;z-index:30}
+.sres button{display:block;width:100%;text-align:left;background:none;border:0;padding:8px 10px;border-radius:8px}
+.sres button:hover{background:var(--raise)}
+.role{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.seg{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:3px}
+.seg button{background:none;border:0;padding:8px 12px;border-radius:9px;font-size:14px;color:var(--muted)}
+.seg button.on{background:var(--raise);color:var(--text)}
+.bell{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.bell b{position:absolute;top:-5px;right:-5px;background:var(--red);color:#fff;font-size:11px;border-radius:20px;padding:0 6px}
+.me{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0}
+.ava{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:600 14px/1 var(--body);background:var(--raise);border:1.5px solid var(--line2)}
+.ava.bronze{border-color:var(--bronze);color:var(--bronze)}.ava.silver{border-color:var(--silver);color:var(--silver)}.ava.gold{border-color:var(--gold);color:var(--gold)}
+main{padding:28px;max-width:1240px;width:100%;margin:0 auto}
+.demo{font-size:13px;color:var(--faint);border:1px dashed var(--line2);border-radius:20px;padding:2px 10px;white-space:nowrap}
+@media (max-width:900px){
+  .app{grid-template-columns:1fr}
+  .rail{position:fixed;inset:0 auto 0 0;width:264px;transform:translateX(-100%);transition:transform .2s;z-index:50}
+  .rail.open{transform:none}
+  .burger{display:block}
+  main{padding:18px 16px}.top{padding:12px 16px;gap:10px}
+  .role>span{display:none}.role{flex:1 1 100%;order:5}.seg{width:100%}.seg button{flex:1;padding:8px 4px}
+  .card{padding:18px}.h1{font-size:28px}
+}
+</style>
+<div class="app">
+  <aside class="rail" id="rail">
+    <div class="brand"><div class="mono">A</div><div><b>Real Estate Club</b><span>Клуб консультантов</span></div></div>
+    <nav class="nav" id="nav"></nav>
+    <div class="foot">Прототип портала. Имена участников и цифры вымышленные, цены на витрине предварительные.</div>
+  </aside>
+  <div>
+    <header class="top">
+      <button class="burger" id="burger" aria-label="Открыть меню">Меню</button>
+      <div class="search"><input id="q" type="search" placeholder="Найти участника, приз или раздел" autocomplete="off"><div class="sres" id="sres"></div></div>
+      <div class="role"><span>Демо-роль</span><div class="seg" id="roles"></div></div>
+      <button class="bell" id="bell" aria-label="Уведомления">Уведомления<b id="belln">3</b></button>
+      <button class="me" id="meBtn" aria-label="Мой профиль"><span class="ava" id="meAva"></span></button>
+    </header>
+    <main id="view" tabindex="-1"></main>
+  </div>
+</div>
+
+<style>
+.h1{font-size:34px;line-height:1.15}
+.h2{font-size:24px;line-height:1.2}
+.eyebrow{font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lead{color:var(--muted);max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
+@media (max-width:1100px){.c3,.c4,.c5,.c6,.c7,.c8{grid-column:span 12}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;min-width:0}
+.card h3{font-size:19px;margin-bottom:6px}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sp{justify-content:space-between}
+.stack{display:flex;flex-direction:column;gap:14px}
+.num{font:600 36px/1.1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.num small{font:500 14px/1 var(--body);color:var(--muted);margin-left:6px}
+.btn{background:var(--champ);color:var(--champ-ink);border:0;border-radius:12px;padding:10px 16px;font-weight:600;text-decoration:none;display:inline-block}
+.btn:hover{filter:brightness(1.06)}
+.btn.ghost{background:none;color:var(--text);border:1px solid var(--line2)}
+.btn.red{background:var(--red);color:#fff}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:3px 10px;border-radius:20px;border:1px solid var(--line2);color:var(--muted);white-space:nowrap}
+.pill.bronze{color:var(--bronze);border-color:var(--bronze)}.pill.silver{color:var(--silver);border-color:var(--silver)}.pill.gold{color:var(--gold);border-color:var(--gold)}
+.pill.ok{color:var(--ok);border-color:rgba(62,207,110,.5)}.pill.lock{color:var(--faint)}
+.hr{height:1px;background:var(--line);border:0;margin:6px 0}
+.muted{color:var(--muted)}.small{font-size:14px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{white-space:nowrap;font:500 12px/1.3 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--faint);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr.you td{background:rgba(123,36,52,.07)}
+.tw{overflow-x:auto}
+.locked{position:relative}
+.banner{border:1px solid var(--line2);background:linear-gradient(120deg,rgba(123,36,52,.10),transparent 60%);border-radius:18px;padding:18px 22px}
+/* членская карта */
+.mcard{border-radius:22px;padding:24px;min-height:210px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;border:1px solid var(--line2);
+  background:radial-gradient(120% 140% at 0% 0%,var(--tint,rgba(123,36,52,.22)),transparent 55%),linear-gradient(135deg,#4a4a47,#2B2B29)}
+.mcard::after{content:"";position:absolute;right:-70px;top:-70px;width:240px;height:240px;border-radius:50%;border:1px solid var(--line2);box-shadow:0 0 0 34px rgba(123,36,52,.035),0 0 0 70px rgba(123,36,52,.025)}
+.mwrap{display:flex}.mwrap .mcard{flex:1;min-height:0}
+.mfoot{margin-top:16px;display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--muted);position:relative;z-index:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}.stats .num{font-size:28px;margin-top:4px}.stats.s4{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px 24px}.stats .num.sm{font-size:20px;line-height:1.3;margin:6px 0 2px}
+@media (max-width:800px){.stats.s4{display:grid;grid-template-columns:repeat(2,1fr)}}
+tr.click{cursor:pointer}tr.click:focus-visible{outline:2px solid var(--champ);outline-offset:-2px}tr.click:hover td{background:rgba(123,36,52,.05)}
+.dots{display:inline-flex;gap:3px}.dots i{width:14px;height:8px;border-radius:3px;background:var(--raise)}.dots i.on{background:var(--champ)}
+.secret{margin-top:6px;height:64px;border-radius:14px;border:1px dashed var(--line2);display:grid;place-items:center;font:600 32px/1 var(--display);color:var(--champ);background:var(--panel2)}
+.tkt{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);vertical-align:middle;margin-left:4px}
+.mcard .lvl{font:700 30px/1.1 var(--display);letter-spacing:-.02em;color:var(--lv,var(--champ))}
+.mcard .nm{font:500 20px/1.2 var(--display);margin-top:4px}
+/* шкала спринта: ширина ступени пропорциональна её объёму */
+.scale{display:flex;gap:6px;align-items:stretch}
+.st{flex-grow:var(--g);flex-basis:0;min-width:66px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 8px 8px;position:relative;overflow:hidden;text-align:left}
+.st .f{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,rgba(123,36,52,.30),rgba(123,36,52,.14));width:var(--w,0%)}
+.st>*:not(.f){position:relative}
+.st b{font:600 18px/1 var(--display);display:block}
+.st span{display:block;font-size:12.5px;color:var(--text);opacity:.85;margin-top:5px;white-space:nowrap}
+.st.done{border-color:var(--champ)}.st.done b{color:var(--champ)}
+.st.draw::before{content:"";position:absolute;top:8px;right:8px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+@media (max-width:700px){.scale{flex-wrap:wrap}.st{flex-basis:22%}}
+.bar{height:8px;background:var(--panel2);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--champ);border-radius:8px}
+.feed li{list-style:none;padding:12px 0;border-bottom:1px solid var(--line);display:flex;gap:12px}
+.feed{margin:0;padding:0}
+.feed li.col{flex-direction:column;gap:3px}
+.feed li>b{flex:none}
+.nw{white-space:nowrap}
+.mid td{vertical-align:middle}
+.tile{aspect-ratio:16/9;border-radius:14px;background:linear-gradient(140deg,var(--raise),var(--panel2));display:grid;place-items:center;border:1px solid var(--line);font:600 30px/1 var(--display);color:var(--champ)}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.item{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.item h4{margin:0;font:500 15px/1.3 var(--body)}
+.item .buy{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-variant-numeric:tabular-nums}
+.item .btn{width:100%;text-align:center}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:9px 16px;color:var(--muted)}
+.chip:hover{color:var(--text);border-color:var(--line2)}
+.chip.on{background:var(--champ);color:var(--champ-ink);border-color:var(--champ)}
+.badge{width:78px;text-align:center;font-size:12.5px;color:var(--muted)}
+.badge div{width:58px;height:58px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--bc,var(--line2));color:var(--bc,var(--faint));font:600 20px/1 var(--display)}
+.badge.off{opacity:.55}.badge.off div{border-style:dashed}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:500}
+details p{color:var(--muted);margin:10px 0 0;max-width:70ch}
+.ctr{display:flex;flex-direction:column;justify-content:center}
+.track{position:relative;height:10px;background:var(--panel2);border-radius:10px;margin:22px 0 10px}
+.tfill{position:absolute;inset:0 auto 0 0;background:var(--champ);border-radius:10px}
+.tnode{position:absolute;top:-4px;width:2px;height:18px;background:var(--line2)}
+.tme{position:absolute;top:-6px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:var(--text);border:5px solid var(--ink);box-shadow:0 0 0 2px var(--champ)}
+.stl{max-width:760px;margin-top:6px}
+.slab{display:grid;grid-template-columns:30fr 31fr 30fr;font-size:14px;color:var(--muted);font-weight:500}
+.slab span{display:flex;flex-direction:column;gap:2px}.slab span:nth-child(2){align-items:center}.slab span:last-child{align-items:flex-end}
+.slab small{font-size:12px;color:var(--faint);font-weight:400}
+.tlab .tn{font-style:normal;display:block;font-size:12px;font-weight:400;color:var(--faint);margin-top:2px}.tlab>span:last-child{text-align:right}
+.tlab{display:grid;grid-template-columns:20% 20% 20% 1fr auto;white-space:nowrap;font-size:14px;color:var(--muted);font-weight:500}
+.ltabs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ltab{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px;text-align:left;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.ltab:hover{border-color:var(--line2)}
+.ltab.on{border-color:var(--lc);background:linear-gradient(140deg,color-mix(in srgb,var(--lc) 16%,transparent),var(--panel) 70%)}
+.card.ltier{border-color:color-mix(in srgb,var(--lc) 60%,transparent);background:linear-gradient(140deg,color-mix(in srgb,var(--lc) 18%,transparent),var(--panel) 70%)}
+.lname{font:700 24px/1.1 var(--display);color:var(--lc);letter-spacing:-.02em}
+.lrange{color:var(--muted);font-size:15px}
+.cdown{padding:18px 22px;min-width:260px;border-color:var(--line2);background:linear-gradient(140deg,rgba(123,36,52,.12),var(--panel) 70%)}
+.cdown .num{font-size:56px;line-height:1;color:var(--champ);margin:8px 0 14px}
+.pgrid{display:flex;flex-direction:column}
+.stats.s4.tstats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.tstats>div{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
+.tlist{margin-top:18px}.tlist li b{min-width:58px;text-align:right}
+@media (max-width:800px){.stats.s4.tstats{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.tlist .dots{display:none}}
+.more{grid-column:2;border:0;padding:0;margin-top:12px}
+.more summary{list-style:none;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--champ);padding:5px 12px;border:1px solid var(--line2);border-radius:20px}
+.more summary::-webkit-details-marker{display:none}
+.more summary::before{content:"+";font-weight:600;width:10px;text-align:center}
+.more[open] summary::before{content:"−"}
+.more summary:hover{background:var(--panel2)}
+.pcat .more ul{margin-top:14px}
+.pcat{display:grid;grid-template-columns:220px 1fr;column-gap:28px;padding:18px 0;border-top:1px solid var(--line)}
+.pcat:first-child{border-top:0;padding-top:4px}.pcat:last-child{padding-bottom:0}
+@media (max-width:700px){.pcat{grid-template-columns:1fr;row-gap:10px}.more{grid-column:1}.pcat ul{grid-column:1!important}}
+.pcat h3{font-size:16px;margin:0;grid-row:1 / span 2}
+.pcat ul{grid-column:2;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.pcat li{list-style:none;display:flex;gap:10px;align-items:flex-start;line-height:1.35}
+.pcat li i{flex:none;width:9px;height:9px;border-radius:50%;margin-top:6px;background:var(--d)}
+.pcat li.old{color:var(--muted)}.pcat li.old i{background:none;border:1.5px solid var(--faint)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:8px}.legend i{width:9px;height:9px;border-radius:50%}.legend i.hollow{border:1.5px solid var(--faint)}
+@media (max-width:700px){.ltabs{grid-template-columns:1fr}.tlab{font-size:11px}.tlab .tn{display:none}}
+ol.lead5{list-style:none;margin:10px 0 0;padding:0}
+.lead5 li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.lead5 li:last-child{border-bottom:0;padding-bottom:0}
+.lead5 li.gap{padding:6px 0 2px;border-bottom:0;color:var(--faint);line-height:1;font-size:18px}
+.lead5 li.you{background:rgba(123,36,52,.07);margin:0 -10px;padding:10px;border-radius:10px;border-bottom-color:transparent}
+.lead5 li.you .pos{color:var(--champ)}
+.lead5 li .pos{width:14px;flex:none;color:var(--faint);font-variant-numeric:tabular-nums}
+.lead5 li .nm2{flex:1;min-width:0}
+.lead5 li b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.lead5 li.you .nm2{color:var(--champ)}
+.lead5 .ava{width:32px;height:32px;font-size:12px}
+.mv{flex:none;font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}.mv.up{color:#1d8a4e}.mv.dn{color:#a05a3a}
+.kv{margin-top:14px}.kv>div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}.kv>div:last-child{border-bottom:0;padding-bottom:0}.kv b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.lprz{display:grid;grid-template-columns:1.45fr 1fr 1fr 1fr;gap:16px}
+.lp{position:relative;overflow:hidden;display:flex;flex-direction:column;min-width:0;padding:22px;border-radius:18px;border:1px solid var(--line);border-top:2px solid var(--a);background:linear-gradient(165deg,color-mix(in srgb,var(--a) 13%,var(--panel)) 0%,var(--panel) 62%)}
+.lp .eyebrow{color:var(--a)}
+.lp h3{font-size:19px;line-height:1.25;margin:8px 0 18px;max-width:14em;position:relative}
+.lp .amt{margin-top:auto;font:600 40px/1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--text);position:relative}
+.lp .amt small{font-size:15px;font-weight:500;color:var(--muted);margin-left:8px;letter-spacing:0}
+.lp p{margin:8px 0 0;color:var(--muted);font-size:14px;line-height:1.4;position:relative}
+.lp .wm{position:absolute;right:-6px;bottom:-34px;font:700 170px/1 var(--display);color:var(--a);opacity:.09;pointer-events:none}
+.lp1 h3{font-size:24px}.lp1 .amt{font-size:54px;color:var(--a)}.lp1 .wm{font-size:230px;opacity:.12}
+@media (max-width:1100px){.lprz{grid-template-columns:1fr 1fr}.lp1{grid-column:span 2}}
+@media (max-width:560px){.lprz{grid-template-columns:1fr}.lp1{grid-column:auto}}
+.pod{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:12px;align-items:end;max-width:720px;margin:18px auto 0}
+.pod .pl{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;min-width:0;cursor:pointer;border-radius:12px}
+.pod .pl:focus-visible{outline:2px solid var(--champ);outline-offset:4px}
+.pod .pl .ava{width:52px;height:52px;font-size:17px}
+.pod .p1 .ava{width:66px;height:66px;font-size:21px}
+.pod .nm{font-weight:600;line-height:1.25;overflow-wrap:anywhere}
+.pod .pts{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.pod .base{width:100%;margin-top:6px;border-radius:12px 12px 0 0;border:1px solid var(--line);border-bottom:0;background:linear-gradient(180deg,rgba(123,36,52,.13),rgba(123,36,52,.02));display:grid;place-items:center;font:600 28px/1 var(--body);color:var(--faint)}
+.pod .p1 .base{height:104px;color:var(--champ);border-color:var(--line2)}
+.pod .p2 .base{height:72px}
+.pod .p3 .base{height:50px}
+.hero{display:flex;align-items:stretch;border-radius:22px;overflow:hidden;border:1px solid var(--line2);background:linear-gradient(120deg,rgba(123,36,52,.14),var(--panel) 55%)}
+.hero img{width:230px;flex:none;object-fit:cover;object-position:center top;display:block}
+.hero .htxt{padding:26px 30px;display:flex;flex-direction:column;gap:10px;justify-content:center;min-width:0}
+.hero p{margin:0;color:var(--muted);max-width:68ch}
+img.ava{object-fit:cover;padding:0}
+@media (max-width:700px){.hero{flex-direction:column}.hero img{width:100%;height:220px}}
+.post h3{font-size:18px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;place-items:center;z-index:80;padding:16px}
+.modal.open{display:grid}
+.sheet{background:var(--panel2);border:1px solid var(--line2);border-radius:20px;padding:26px;max-width:520px;width:100%;max-height:90vh;overflow:auto}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--champ);color:var(--champ-ink);padding:10px 18px;border-radius:12px;font-weight:600;display:none;z-index:90}
+.pop{position:absolute;right:28px;top:62px;width:340px;max-width:calc(100vw - 32px);background:var(--panel2);border:1px solid var(--line2);border-radius:16px;padding:8px;display:none;z-index:40}
+.pop div{padding:10px 12px;border-radius:10px}.pop div:hover{background:var(--raise)}
+input[type=number]{background:var(--panel2);border:1px solid var(--line2);border-radius:10px;padding:9px 12px;color:var(--text);font:inherit;width:140px}
+label{font-size:14px;color:var(--muted);display:block;margin-bottom:6px}
+/* палитра клуба: бордо для главного действия, тёмная карта участника */
+.btn,.btn.red{background:var(--club);color:#F4F0E8}
+.btn.ghost{background:none;color:var(--text)}
+.nav a.on{background:var(--club);color:#F4F0E8}.nav a.on i{background:rgba(255,255,255,.18);color:#F4F0E8}
+.chip.on{background:var(--club);border-color:var(--club);color:#F4F0E8}
+.mono{color:#F4F0E8}
+.more summary,.lead5 li.you .pos,.lead5 li.you .nm2{color:var(--club)}
+.mcard{color:#F4F0E8;--line2:rgba(244,240,232,.26)}
+.mcard .eyebrow,.mcard .mfoot{color:#C9C0B5}
+.mcard::after{box-shadow:0 0 0 34px rgba(244,240,232,.04),0 0 0 70px rgba(244,240,232,.03)}
+.mcard .bar{background:rgba(244,240,232,.18)}.mcard .bar i{background:#F4F0E8}
+.mcard .lvl{color:color-mix(in srgb,var(--lv) 55%,#F4F0E8)}
+.st .f{background:rgba(123,36,52,.16)}
+.toast{background:#2B2B29;color:#F4F0E8}
+.btn.ghost{border-color:var(--club);color:var(--club)}.btn.ghost[disabled]{border-color:var(--line2);color:var(--faint)}
+.modal{background:rgba(43,43,41,.5)}
+.card,.item,.ltab{box-shadow:0 1px 0 rgba(43,43,41,.03)}
+</style>
+<div class="pop" id="pop"></div>
+<div class="modal" id="modal"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ---------- данные (вымышленные) ---------- */
+const STEPS=[10,15,20,25,30,35,40,45], CUM=[10,25,45,70,100,135,175,220], REW=[15000,20000,25000,30000,35000,40000,45000,50000];
+const LV={out:{n:'Вне клуба',c:'#8a8f99'},bronze:{n:'Bronze',c:'var(--bronze)',from:50,to:100},silver:{n:'Silver',c:'var(--silver)',from:100,to:300},gold:{n:'Gold',c:'var(--gold)',from:300,to:1000},platinum:{n:'Platinum',c:'var(--platinum)',from:1000,to:null}};
+const P={
+ out:{name:'Илья Воронов',ini:'ИВ',lvl:'out',year:34,s1:22,s2:12,pts:0,spent:0,inClub:[0,0],since:null},
+ bronze:{name:'Марина Лебедева',ini:'МЛ',lvl:'bronze',year:58,s1:32,s2:26,pts:35000,spent:0,inClub:[0,1],since:'21 апреля 2027'},
+ silver:{name:'Андрей Соколов',ini:'АС',lvl:'silver',year:128,s1:76,s2:52,pts:150000,spent:30000,inClub:[1,1],since:'9 февраля 2027'},
+ gold:{name:'Елена Орлова',ini:'ЕО',lvl:'gold',year:342,s1:190,s2:152,pts:375000,spent:100000,inClub:[1,1],since:'1 января 2027'}
+};
+const closed=v=>CUM.filter(c=>v>=c).length;
+const OTHERS=[['Дмитрий Арсеньев','gold',230,160,95],['Ольга Ветрова','gold',140,180,120],['Павел Громов','silver',105,80,45],['Ксения Данилова','silver',75,90,60],['Роман Ершов','silver',50,120,70],['Наталья Жукова','silver',85,30,18],['Тимур Закиров','silver',40,65,35],['Вера Исаева','bronze',44,40,22],['Глеб Корнилов','bronze',42,20,12],['Алина Мельникова','bronze',22,38,25],['Степан Новиков','bronze',30,24,14],['Юлия Панова','bronze',24,32,20],['Артём Рябов','bronze',28,24,15],['Инна Соболева','bronze',45,8,8]];
+const MYDEAL={out:9,bronze:14,silver:30,gold:110};
+const SHELVES=['Все','Техника','Досуг и впечатления','Для себя','Аксессуары'];
+const ITEMS=[
+['AirPods Pro',1,18],['WHOOP с подпиской',1,25],['Apple Watch',1,35],['Робот-пылесос',1,40],['iPad Air',1,66],['Колонка B&O',1,77],['MacBook Air',1,100],['iPhone Pro',1,110],['PlayStation 5 Pro',1,177],
+['Большой театр, 2 билета',2,30],['Футбол или хоккей, 2 билета',2,30],['Баня',2,40],['Гоночный день',2,40],['Загородный отель на двоих',2,50],['Ужин от шефа',2,60],['Лекции-дегустации',2,60],['Теннис или гольф',2,60],['Красная Поляна на двоих',2,100],
+['Такси бизнес-класса',3,30],['Стилист',3,50],['Чек-ап',3,60],['Костюм на заказ',3,120],['World Class на год',3,120],['Английский на год',3,250],
+['Чемодан Rimowa',4,90],['Рюкзак Montblanc',4,160],['Портфель Montblanc',4,170]
+].map((a,i)=>({id:i,t:a[0],s:a[1],p:a[2]*1000}));
+const COURSES=[['Как устроен ЗПИФ недвижимости',6],['Складская недвижимость: кому подходит',5],['Промышленные парки: доходность и риски',5],['Велнес коллекция: аргументы для клиента',4],['Брэйнбокс: как объяснить венчур',6],['Ответы на десять частых возражений',8]];
+const EVENTS=[['20 мая','Разбор продукта: складская недвижимость, онлайн','Все участники','bronze'],['27 мая','Семинар с внешним экспертом: переговоры с состоятельными клиентами','Все участники','bronze'],['28 мая','Завтрак с управляющим фондом складской недвижимости','Silver и Gold','silver'],['17 июня','Разбор продукта: промышленные парки, онлайн','Все участники','bronze'],['24 июня','Семинар с внешним экспертом: работа с возражениями','Все участники','bronze'],['2 июля','Встреча клуба: итоги спринта II и награждение трёх лучших','Все участники','bronze'],['Октябрь','Выездная стратегическая сессия','Gold','gold'],['Январь 2028','Годовое мероприятие клуба и награждение лиги','Все участники','bronze']];
+const ORD={out:0,bronze:1,silver:2,gold:3,platinum:4};
+const NA_PHOTO='data:image/jpeg;base64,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';
+const S={role:'silver',shelf:0,orders:[],rsvp:{},done:{0:1,1:1,2:1},lvlF:'all',likes:{}};
+const me=()=>P[S.role], bal=()=>me().pts-me().spent;
+const fmt=n=>n.toLocaleString('ru-RU');
+const rub=k=>k?fmt(k)+' тыс. ₽':'0 ₽';
+const $=id=>document.getElementById(id);
+const pill=l=>`<span class="pill ${l}">${LV[l].n}</span>`;
+const ava=(ini,l)=>`<span class="ava ${l}">${ini}</span>`;
+const inis=n=>n.split(' ').map(x=>x[0]).join('');
+
+/* ---------- компоненты ---------- */
+function scale(v,big){
+  let h='<div class="scale" role="img" aria-label="Шкала спринта: закрыто '+closed(v)+' из 8 ступеней">';
+  STEPS.forEach((s,i)=>{const lo=i?CUM[i-1]:0;const w=Math.max(0,Math.min(1,(v-lo)/s));
+    h+=`<div class="st ${w>=1?'done':''}" style="--g:${s};--w:${Math.round(w*100)}%"><i class="f"></i><b>${i+1}</b><span>${CUM[i]} млн</span>${big?`<span>${REW[i]/1000} тыс.</span>`:''}</div>`});
+  return h+'</div>';
+}
+function league(){
+  const rows=OTHERS.map(o=>({n:o[0],l:o[1],a:closed(o[2]),b:closed(o[3]),v1:o[2],v2:o[3],d:o[4]}));
+  ['bronze','silver','gold'].forEach(k=>{const p=P[k];rows.push({n:p.name,l:k,a:p.inClub[0]?closed(p.s1):0,b:p.inClub[1]?closed(p.s2):0,v1:p.s1,v2:p.s2,d:MYDEAL[k],you:k===S.role&&!S.lead})});
+  const TEAMN=['Елена Орлова','Павел Громов','Ксения Данилова','Андрей Соколов','Вера Исаева','Глеб Корнилов','Марина Лебедева'];rows.forEach(r=>{r.t=r.a+r.b;r.tm=!!S.lead&&TEAMN.includes(r.n)});rows.sort((x,y)=>y.t-x.t||y.b-x.b);
+  rows.forEach((r,i)=>r.pos=i+1);return rows;
+}
+function memberCard(p,extra){
+  const l=LV[p.lvl];
+  return `<div class="mcard" style="--tint:color-mix(in srgb,${l.c} 30%,transparent);--lv:${l.c}">
+    <div class="row sp"><span class="eyebrow">Alfa Real Estate Club</span><span class="eyebrow">${p.since?'в клубе с '+p.since:'гость'}</span></div>
+    <div><div class="lvl">${l.n}</div><div class="nm">${p.name}</div>${extra||''}</div></div>`;
+}
+function levelTrack(p){const y=p.year,nl=nextLevel(p),m=p.lvl!=='out',pos=m?Math.max(0,y<100?(y-50)/50*100/3:y<300?100/3+(y-100)/200*100/3:200/3+Math.min((y-300)/700,1)*100/3):y<50?y/50*20:y<100?20+(y-50)/50*20:y<300?40+(y-100)/200*20:60+Math.min((y-300)/700,1)*40;
+  return `<div class="row sp"><b>Ваше привлечение с начала года: ${y} млн ₽</b><span class="muted small">${nl.left?nl.t.replace('До','до')+' '+nl.left+' млн ₽':'высший уровень клуба'}</span></div>
+  <div class="track"><div class="tfill" style="width:${pos}%"></div><div class="tme" style="left:${pos}%"></div>${(m?[100/3,200/3]:[20,40,60]).map(x=>`<div class="tnode" style="left:${x}%"></div>`).join('')}</div>
+  <div class="tlab"${m?' style="grid-template-columns:33.333% 33.333% 1fr auto"':''}>${m?'':'<span>Вне клуба</span>'}<span style="color:var(--bronze)">Bronze<i class="tn">50 млн</i></span><span style="color:var(--silver)">Silver<i class="tn">100 млн</i></span><span style="color:var(--gold)">Gold<i class="tn">300 млн</i></span><span style="color:var(--platinum)">Platinum<i class="tn">1 млрд</i></span></div>`}
+function nextLevel(p){
+  if(p.lvl==='out')return{t:'До входа в клуб',left:50-p.year,pct:p.year/50*100,to:'Bronze, порог 50 млн ₽'};
+  if(p.lvl==='gold')return{t:'До уровня Platinum',left:1000-p.year,pct:(p.year-300)/700*100,to:'порог 1 млрд ₽'};
+  const l=LV[p.lvl];return{t:'До уровня '+(p.lvl==='bronze'?'Silver':'Gold'),left:l.to-p.year,pct:(p.year-l.from)/(l.to-l.from)*100,to:'порог '+l.to+' млн ₽'};
+}
+
+/* ---------- страницы ---------- */
+const PAGES={
+home(){const p=me(),nl=nextLevel(p),lg=league(),mine=lg.find(r=>r.you),n=closed(p.s2),r=ORD[p.lvl],out=p.lvl==='out';
+  if(out)return `
+  <div class="grid">
+   <div class="c12 stack"><span class="eyebrow">Мой профиль</span><h1 class="h1">${p.name}</h1></div>
+   <div class="c5 mwrap">${memberCard(p)}</div>
+   <div class="c7 card"><h3>До входа в клуб осталось ${nl.left} млн ₽</h3><p class="muted">Клуб открывается, как только ваше чистое привлечение в фонды ЦАИ с начала года дойдёт до 50 млн ₽. Уровень Bronze и привилегии вы получите в тот же день.</p>
+    ${levelTrack(p)}
+    <div style="height:18px"></div>
+    <a class="btn" href="#levels">Что даёт клуб</a></div>
+   <div class="c12 banner"><b>Баллы, призы и достижения появятся после входа в клуб.</b> <span class="muted">Остальные разделы портала открыты для просмотра.</span></div>
+  </div>`;
+  const B=(t,l,c,on)=>`<div class="badge ${on?'':'off'}" style="--bc:${c}"><div>${l}</div>${t}</div>`;
+  const extra=`<div class="mfoot"><div class="row sp"><span>${p.year} млн ₽ с начала года</span><span>${nl.left?nl.t.replace('До','до')+' '+nl.left+' млн ₽':'высший уровень'}</span></div><div class="bar"><i style="width:${nl.pct}%"></i></div></div>`;
+  const pts=v=>fmt(REW.slice(0,closed(v)).reduce((a,b)=>a+b,0));
+  return `
+  <div class="grid">
+   <div class="c12 stack"><span class="eyebrow">Мой профиль</span><h1 class="h1">${p.name}</h1></div>
+   <div class="c6 mwrap">${memberCard(p)}</div>
+   <div class="c6 card ctr"><h3>Мой уровень</h3>${levelTrack(p)}<a class="btn ghost" href="#levels" style="align-self:flex-start;margin-top:18px">Привилегии уровня</a></div>
+   <div class="c6 card"><div class="row sp"><div><span class="eyebrow">Мои баллы</span><div class="num">${fmt(bal())}</div></div><a class="btn" href="#shop">Потратить</a></div></div>
+   <div class="c6 card">${(()=>{const deal=MYDEAL[p.lvl],bg=Math.floor(p.year/100)*100,bo=deal>=100?Math.min(Math.floor(deal/100)*100,1000):0;return `<div class="row sp"><div><span class="eyebrow">Мои бонусы · 2027</span><div class="num">${fmt(bg+bo)}<small>тыс. ₽</small></div></div><a class="btn ghost" href="#levels">Как считается</a></div>`})()}</div>
+   <div class="c6 card"><h3>Мои достижения</h3><div class="row" style="align-items:flex-start;margin-top:12px">${B('Bronze','B','var(--bronze)',r>=1)}${B('Silver','S','var(--silver)',r>=2)}${B('Gold','G','var(--gold)',r>=3)}${B('Знак спринта','VIII','var(--champ)',false)}${B('Чемпион лиги','I','var(--champ)',false)}</div></div>
+   <div class="c6 card"><h3>Мои призы</h3>${S.orders.length?`<ul class="feed">${S.orders.map(o=>`<li class="col"><b>${o.t}</b><span class="muted">${fmt(o.p)} баллов · оформлен, ждёт выдачи</span></li>`).join('')}</ul>`:`<p class="muted">Здесь появятся призы с витрины, денежные призы спринта и награды Лиги чемпионов.${p.spent?' Ранее с витрины заказано на '+fmt(p.spent)+' баллов.':''}</p><a class="btn ghost" href="#shop">Выбрать приз</a>`}</div>
+  </div>`},
+feed(){const lg=league(),f=S.ff||'all',by=S.lb||'s',val=x=>by==='s'?x.v2:x.v1+x.v2,top=lg.slice().sort((x,y)=>val(y)-val(x)),mi=top.findIndex(x=>x.you);
+ const POSTS=[
+ ['news','Николай Антипов','НА','photo','Спринт II: до итогов 47 дней','Трое участников с наибольшим привлечением за квартал получат денежные призы: 250, 150 и 100 тыс. ₽. Итоги 2 июля.','сегодня',12],
+ ['congrats','Елена Орлова','ЕО','gold','Закрыла шестую ступень спринта','За шесть ступеней Елена получила 165 тыс. баллов и шесть очков лиги.','сегодня',9],
+ ['congrats','Роман Ершов','РЕ','silver','Закрыл пятую ступень спринта','За пять ступеней Роман получил 125 тыс. баллов и пять очков лиги.','вчера',6],
+ ['news','Клуб','A','','Открыта запись на семинар 27 мая','«Переговоры с состоятельными клиентами», ведёт внешний эксперт. Для всех участников. Запись в разделе «Обучение и события».','12 мая',4],
+ ['congrats','Марина Лебедева','МЛ','bronze','Вошла в клуб','Николай поздравил Марину с уровнем Bronze. Приветственный набор уже в пути.','21 апреля',15],
+ ['news','Николай Антипов','НА','photo','Итоги спринта I','Знак спринта получил Дмитрий Арсеньев: все восемь ступеней за квартал. Денежные призы получили трое лучших по привлечению.','5 апреля',21],
+ ['congrats','Андрей Соколов','АС','silver','Перешёл на уровень Silver','Андрей набрал 100 млн ₽ с начала года. Теперь ему доступны завтраки с управляющими фондов и серебряный значок.','9 февраля',11]];
+ const tag={news:'Новость',congrats:'Поздравление'};
+ const list=POSTS.map((p,i)=>({p,i}));
+ return `<div class="stack"><div><span class="eyebrow">Новости и поздравления</span><h1 class="h1">Лента клуба</h1></div>
+ <section class="hero"><img src="${NA_PHOTO}" alt="Николай Антипов"><div class="htxt"><span class="eyebrow">Поздравление от Николая Антипова</span><h2 class="h2">Ольга Ветрова закрыла крупнейшую сделку спринта: 120 млн ₽</h2><p>«Ольга, поздравляю! Сделка такого размера требует месяцев работы с клиентом и точного попадания в его задачу. Отличный пример для всего клуба».</p><div class="row"><button class="btn ${S.likes.hero?'ghost':''}" data-like="hero">${S.likes.hero?'Вы поздравили':'Поздравить Ольгу'} · ${27+(S.likes.hero?1:0)}</button></div></div></section>
+ <div class="grid">
+  <div class="c8 stack">
+   ${list.map(({p,i})=>{const liked=S.likes[i];return `<article class="card post"><div class="row" style="flex-wrap:nowrap;align-items:flex-start">${p[3]==='photo'?`<img class="ava" src="${NA_PHOTO}" alt="">`:ava(p[2],p[3])}<div style="flex:1;min-width:0"><div class="row sp"><b>${p[1]}</b><span class="muted small">${p[6]}</span></div><span class="pill ${p[0]==='congrats'?'ok':''}" style="margin:6px 0 10px">${tag[p[0]]}</span><h3>${p[4]}</h3><p class="muted" style="margin:4px 0 14px">${p[5]}</p><button class="btn ${liked?'':'ghost'}" data-like="${i}">${p[0]==='congrats'?(liked?'Вы поздравили':'Поздравить'):(liked?'Вам нравится':'Нравится')} · ${p[7]+(liked?1:0)}</button></div></div></article>`}).join('')}
+  </div>
+  <div class="c4 stack">
+   <div class="card"><div class="row sp"><h3>Лидеры продаж</h3><span class="demo">пример</span></div>
+    <div class="seg" style="display:inline-flex;margin:8px 0 4px"><button class="${by==='s'?'on':''}" data-lb="s">Спринт</button><button class="${by==='y'?'on':''}" data-lb="y">Год</button></div>
+    <ol class="lead5">${(()=>{const MV=[0,1,-1,2,0],li=(x,i)=>{const m=i<5?MV[i]:0;return `<li class="${x.you?'you':''}"><span class="pos">${i+1}</span>${ava(inis(x.n),x.l)}<span class="nm2">${x.n}</span><span class="mv ${m>0?'up':m<0?'dn':''}" title="Движение за неделю">${m>0?'▲'+m:m<0?'▼'+(-m):'—'}</span><b>${fmt(val(x))} млн ₽</b></li>`};return top.slice(0,5).map(li).join('')+(mi>5?'<li class="gap" aria-hidden="true"><span class="pos">⋮</span></li>':'')+(mi>4?li(top[mi],mi):'')})()}</ol></div>
+  </div>
+ </div></div>`},
+season(){const lg=league().slice().sort((x,y)=>y.v2-x.v2||x.pos-y.pos);const p=me(),out=p.lvl==='out',n=out?0:closed(p.s2),myi=lg.findIndex(r=>r.you),tmr=lg.filter(r=>r.tm);
+  return `<div class="stack"><div class="row sp" style="align-items:flex-end;gap:18px"><div style="flex:1;min-width:260px"><span class="eyebrow">Квартальный турнир · 2027</span><h1 class="h1">Спринт II</h1><p class="lead" style="margin-bottom:0">${S.lead?'Восемь ступеней за квартал: за каждую закрытую ступень ИК получает баллы и очко лиги. Трое лучших по привлечению получают денежные призы.':'Восемь ступеней за квартал: закрывайте ступени, получайте баллы и очки лиги. Трое лучших по привлечению получают денежные призы.'}</p></div>
+  </div>
+  <div class="grid">
+   ${S.lead?`<div class="c12 card ltier" style="--lc:var(--champ)"><div class="row sp" style="margin-bottom:6px"><h3 style="margin:0">Моя команда</h3><span class="pill">${tmr.length} участников клуба</span></div>
+    <div class="stats s4 tstats"><div><span class="eyebrow">Закрыто ступеней</span><div class="num">${tmr.reduce((x,r)=>x+r.b,0)}</div></div><div><span class="eyebrow">Привлечено за спринт</span><div class="num">${fmt(tmr.reduce((x,r)=>x+r.v2,0))}<small>млн ₽</small></div></div><div><span class="eyebrow">Лучший результат</span><div class="num">${Math.max(...tmr.map(r=>r.b))}<small>из 8</small></div></div><div><span class="eyebrow">До конца</span><div class="num">47<small>дней</small></div></div></div>
+    <ol class="lead5 tlist">${tmr.slice().sort((x,y)=>y.b-x.b).map((r,i)=>`<li><span class="pos">${i+1}</span>${ava(inis(r.n),r.l)}<span class="nm2">${r.n}<br><span class="muted small">место в общей таблице: ${lg.indexOf(r)+1} из ${lg.length}</span></span><span class="dots">${STEPS.map((_,k)=>`<i class="${k<r.b?'on':''}"></i>`).join('')}</span><b>${r.b}<span class="muted" style="font-weight:400"> из 8</span></b></li>`).join('')}</ol></div>
+   `:`   ${out?'<div class="c12 banner"><b>Вы пока не в клубе.</b> <span class="muted">Шкала начнёт заполняться, когда вы наберёте 50 млн ₽ с начала года. В спринте входа привлечение считается с начала квартала.</span></div>':''}
+   <div class="c8 card"><div class="row sp" style="margin-bottom:14px"><h3 style="margin:0">Мой прогресс</h3><span class="muted">${n} из 8 ступеней</span></div>
+    ${scale(out?0:p.s2,true)}
+    <div class="stats s4"><div><span class="eyebrow">Привлечено</span><div class="num">${out?0:p.s2}<small>млн ₽</small></div></div><div><span class="eyebrow">Баллы</span><div class="num">${fmt(REW.slice(0,n).reduce((a,b)=>a+b,0))}</div></div><div><span class="eyebrow">Место в спринте</span><div class="num">${myi>=0?myi+1:"—"}${myi>=0?`<small>из ${lg.length}</small>`:""}</div></div><div><span class="eyebrow">До конца</span><div class="num">47<small>дней</small></div></div></div>
+    </div>`}
+   ${S.lead?'':`<div class="c4 card"><span class="eyebrow">Итоги 2 июля</span><h3>Призы спринта</h3><ol class="lead5"><li><span class="pos">1</span><span class="nm2">Первое место</span><b>250 тыс. ₽</b></li><li><span class="pos">2</span><span class="nm2">Второе место</span><b>150 тыс. ₽</b></li><li><span class="pos">3</span><span class="nm2">Третье место</span><b>100 тыс. ₽</b></li></ol><p class="muted small" style="margin:14px 0 0">Денежные призы получают трое участников с наибольшим привлечением за квартал. Вручаем на встрече клуба.</p></div>`}
+   ${S.lead?'':`<div class="c12 card"><h3>Таблица спринта</h3><div class="tw"><table class="mid"><tr><th>Место</th><th>Участник</th><th>Ступени</th><th>Привлечено</th></tr>
+    ${lg.map((r,i)=>{const m=[0,1,-1,2,0,-2,1,0,-1,0,3,-1,0,-2,1,0,0][i]||0;return `<tr class="click ${r.you||r.tm?'you':''}" data-member="${r.n}" tabindex="0" role="button" aria-label="Карточка участника: ${r.n}"><td class="nw">${i+1}<span class="mv ${m>0?'up':m<0?'dn':''}" title="Движение за неделю" style="margin-left:10px">${m>0?'▲'+m:m<0?'▼'+(-m):'—'}</span></td><td><div class="row" style="flex-wrap:nowrap">${ava(inis(r.n),r.l)}<span class="nw">${r.n}${r.you?' <span class="pill">вы</span>':''}${r.tm?' <span class="pill">моя команда</span>':''}</span></div></td><td><div class="row" style="flex-wrap:nowrap;gap:10px"><span class="dots">${STEPS.map((_,k)=>`<i class="${k<r.b?'on':''}"></i>`).join('')}</span><b>${r.b}</b></div></td><td class="nw">${r.v2} млн ₽</td></tr>`}).join('')}</table></div></div>`}</div></div>`},
+league(){const lg=league(),tmr=lg.filter(r=>r.tm),pl=n=>n%10===1&&n%100!==11?'очко':[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?'очка':'очков';
+  return `<div class="stack"><div><span class="eyebrow">Годовой турнир · 2027</span><h1 class="h1">Лига чемпионов</h1><p class="lead">Одна таблица на год для всех уровней. Каждая закрытая ступень спринта даёт очко, в четвёртом спринте очки удваиваются. Победителей награждает Николай Антипов на годовом мероприятии.</p></div>
+  <div class="grid">
+   ${S.lead?'':`<div class="c12 lprz"><div class="lp lp1" style="--a:var(--gold)"><span class="wm" aria-hidden="true">1</span><span class="eyebrow">Чемпион лиги</span><h3>Денежный приз за первое место в таблице года</h3><div class="amt">450<small>тыс. ₽</small></div></div><div class="lp " style="--a:var(--silver)"><span class="wm" aria-hidden="true">2</span><span class="eyebrow">Второе место</span><h3>Денежный приз</h3><div class="amt">350<small>тыс. ₽</small></div></div><div class="lp " style="--a:var(--bronze)"><span class="wm" aria-hidden="true">3</span><span class="eyebrow">Третье место</span><h3>Денежный приз</h3><div class="amt">250<small>тыс. ₽</small></div></div><div class="lp " style="--a:var(--club)"><span class="wm" aria-hidden="true">↑</span><span class="eyebrow">«Прорыв года»</span><h3>Отдельная номинация</h3><div class="amt">100<small>тыс. ₽</small></div></div></div>`}
+   ${S.lead?`<div class="c12 card ltier" style="--lc:var(--champ)"><div class="row sp" style="margin-bottom:6px"><h3 style="margin:0">Моя команда</h3><span class="pill">${tmr.length} участников клуба</span></div>
+    <div class="stats s4 tstats"><div><span class="eyebrow">Очки команды</span><div class="num">${tmr.reduce((x,r)=>x+r.t,0)}</div></div><div><span class="eyebrow">Лучшее место</span><div class="num">${Math.min(...tmr.map(r=>r.pos))}<small>из ${lg.length}</small></div></div><div><span class="eyebrow">Объём за год</span><div class="num">${fmt(tmr.reduce((x,r)=>x+r.v1+r.v2,0))}<small>млн ₽</small></div></div><div><span class="eyebrow">Сыграно спринтов</span><div class="num">2<small>из 4</small></div></div></div>
+    <ol class="lead5 tlist">${tmr.slice().sort((x,y)=>x.pos-y.pos).map((r,i)=>`<li><span class="pos">${i+1}</span>${ava(inis(r.n),r.l)}<span class="nm2">${r.n}<br><span class="muted small">место в лиге: ${r.pos} из ${lg.length} · спринт I: ${r.a}, спринт II: ${r.b}</span></span><span class="mv ${r.b>r.a?'up':r.b<r.a?'dn':''}" title="Спринт II к спринту I">${r.b>r.a?'▲'+(r.b-r.a):r.b<r.a?'▼'+(r.a-r.b):'—'}</span><b>${r.t}<span class="muted" style="font-weight:400"> ${pl(r.t)}</span></b></li>`).join('')}</ol>
+    <p class="muted small" style="margin:14px 0 0">Очки лиги считаются по каждому ИК отдельно.</p></div>`:''}
+   ${S.lead?'':`<div class="c12 card"><h3>Таблица лиги</h3><div class="tw"><table class="mid"><tr><th>Место</th><th>Участник</th><th>Уровень</th><th>Спринт I</th><th>Спринт II</th><th>Спринт III</th><th>Спринт IV ×2</th><th>Объём за год</th><th>Очки</th></tr>
+    ${lg.map((r,i,a,m=[1,-1,0,2,0,-1,0,1,-2,0,1,0,-1,0,0,2,-1][i]||0)=>`<tr class="click ${r.you||r.tm?'you':''}" data-member="${r.n}" tabindex="0" role="button" aria-label="Карточка участника: ${r.n}"><td class="nw">${r.pos}<span class="mv ${m>0?'up':m<0?'dn':''}" title="Движение за неделю" style="margin-left:10px">${m>0?'▲'+m:m<0?'▼'+(-m):'—'}</span></td><td><div class="row" style="flex-wrap:nowrap">${ava(inis(r.n),r.l)}<span class="nw">${r.n}${r.you?' <span class="pill">вы</span>':''}${r.tm?' <span class="pill">моя команда</span>':''}</span></div></td><td>${pill(r.l)}</td><td>${r.a}</td><td>${r.b}</td><td class="muted">—</td><td class="muted">—</td><td class="nw">${fmt(r.v1+r.v2)} млн ₽</td><td><b>${r.t}</b></td></tr>`).join('')}</table></div></div>`}
+  </div></div>`},
+levels(){const p=me(),deal=MYDEAL[p.lvl],bg=Math.floor(p.year/100)*100,bo=deal>=100?Math.min(Math.floor(deal/100)*100,1000):0,gold=p.lvl==='gold',nx={out:'bronze',bronze:'silver',silver:'gold',gold:'platinum'}[p.lvl],nl=nextLevel(p),sel=S.lv||(p.lvl==='out'?'bronze':p.lvl),order=['bronze','silver','gold','platinum'],si=order.indexOf(sel);
+ const PR=[
+ ['Признание',{bronze:['Письмо о вступлении от Николая','Приветственный набор: ручка Parker, ежедневник, картхолдер и бутылка','Статус Bronze на портале','Электронная карточка участника','Поздравление от Николая при переходе на уровень','Поздравление с днём рождения'],silver:['Серебряный значок на лацкан и на портале'],gold:['Золотой значок на лацкан и на портале','Награждение на сцене','Именная награда'],platinum:['Всё, что даёт Gold','Привилегии Platinum клуб объявит отдельно']}],
+ ['Доступ и мероприятия',{bronze:['Встреча клуба каждый квартал','Годовое мероприятие клуба'],silver:['Завтраки с управляющими фондов, раз в квартал','Закрытые встречи с управляющими'],gold:['Выездная стратегическая сессия, раз в год','Продуктовый совет по новым фондам'],platinum:[]}],
+ ['Обучение',{bronze:['Курсы с закрытой аналитикой','Разборы продуктов: одна тема в месяц, онлайн, запись на портале','Семинары с внешними экспертами, раз в месяц'],silver:[],gold:[],platinum:[]}],
+ ['Менторство',{bronze:['Ментор: опытный участник клуба. Группа 4–5 человек, раз в месяц'],silver:['Ментор: управляющий фондом или специалист команды фонда. Личная встреча раз в квартал'],gold:['Ментор: руководитель из топ-менеджмента. Личный, на год'],platinum:[]},true]];
+ let nNew=0,nAll=0;
+ const cats=PR.map(c=>{let items=[];order.slice(0,si+1).forEach((k,ki)=>c[1][k].forEach(t=>items.push({t,k,nw:ki===si})));
+   if(c[2])items=items.filter(i=>i.nw);if(!items.length)return '';
+   const heads=items.filter(i=>i.nw).map(i=>i.t.split(':')[0]);items=items.filter(i=>i.nw||!(i.t.includes(':')&&heads.includes(i.t.split(':')[0])));
+   nNew+=items.filter(i=>i.nw).length;nAll+=items.length;
+   const li=i=>`<li class="${i.nw?'nw1':'old'}" style="--d:${LV[i.k].c}"><i></i><span>${i.t}</span></li>`,nw=items.filter(i=>i.nw),old=items.filter(i=>!i.nw);
+   return `<div class="pcat"><h3>${c[0]}</h3><ul>${nw.map(li).join('')}</ul>${old.length?`<details class="more"><summary>и ещё ${old.length} с прошлых уровней</summary><ul>${old.map(li).join('')}</ul></details>`:''}</div>`}).join('');
+ const stOf=k=>p.lvl===k?'ваш уровень':ORD[p.lvl]>ORD[k]?'пройден':'впереди',rng=k=>k==='platinum'?'от 1 млрд ₽ за год':k==='gold'?'от 300 млн до 1 млрд ₽ за год':`${LV[k].from}–${LV[k].to} млн ₽ за год`;
+ return `<div class="stack"><div><span class="eyebrow">Четыре уровня</span><h1 class="h1">Привилегии</h1><p class="lead">Уровень зависит от привлечения с начала года и присваивается в день, когда набран порог.</p></div>
+ <div class="grid"><div class="c6 card"><div class="row sp" style="align-items:flex-start"><h3>Денежные бонусы</h3>${ORD[p.lvl]>=2?'':'<span class="pill lock">с уровня Silver</span>'}</div>
+  <div class="num" style="font-size:46px;margin:10px 0 16px">${fmt(bg+bo)}<small>тыс. ₽ в 2027</small></div>
+  <div class="row sp"><span class="muted">За годовое привлечение</span><b class="nw">${rub(bg)}</b></div><hr class="hr" style="margin:10px 0"><div class="row sp"><span class="muted">За крупную сделку</span><b class="nw">${rub(bo)}</b></div></div>
+ <div class="c6 card ltier" style="--lc:${LV[p.lvl].c}"><span class="eyebrow">Мой уровень</span><div class="lname" style="font-size:40px;margin:8px 0 6px">${LV[p.lvl].n}</div><span class="muted">${p.year} млн ₽ с начала года</span>
+  <div class="row sp" style="margin-top:18px"><span>До ${LV[nx].n}</span><b class="nw">${nl.left} млн ₽</b></div><div class="bar" style="margin:10px 0 0"><i style="width:${nl.pct}%;background:${LV[nx].c}"></i></div></div></div>
+
+ <div class="card" style="--lc:${LV[sel].c}"><div class="row sp" style="margin-bottom:16px;align-items:flex-start"><div><h2 class="h2" style="color:${LV[sel].c}">${sel===p.lvl?'Мне доступно':LV[sel].n}</h2>${sel===p.lvl?'':`<span class="muted small">${rng(sel)} · ${stOf(sel)}${sel==='platinum'?'':' · '+(si?`добавляет ${nNew} привилегий, всего доступно ${nAll}`:`${nAll} привилегий с первого дня в клубе`)}</span>`}</div>
+  <div class="seg" role="tablist">${order.map(k=>`<button role="tab" aria-selected="${sel===k}" class="${sel===k?'on':''}" data-lv="${k}">${LV[k].n}</button>`).join('')}</div></div>
+  ${si&&sel!==p.lvl&&sel!=='platinum'?`<div class="legend" style="margin-bottom:16px"><span><i style="background:${LV[sel].c}"></i>добавляет ${LV[sel].n}</span><span><i class="hollow"></i>сохраняется с прошлых уровней</span></div>`:''}
+  ${sel==='platinum'?`<div class="banner"><b>Привилегии Platinum скоро объявим.</b> <span class="muted">Следите за новостями в ленте клуба.</span></div>`:`<div class="pgrid">${cats}</div>`}</div>
+ 
+ </div>`},
+shop(){const p=me(),out=p.lvl==='out',list=ITEMS.filter(i=>!S.shelf||i.s===S.shelf);
+ return `<div class="stack"><div class="row sp"><div><span class="eyebrow">Призы за баллы</span><h1 class="h1">Витрина</h1><p class="lead" style="margin:6px 0 0">Один балл равен одному рублю. Досуг и поездки выдаём сертификатами, которыми можно воспользоваться в своём городе. Технику и аксессуары отправляем доставкой.</p></div><div class="card" style="padding:12px 18px"><span class="eyebrow">Ваш баланс</span><div class="num" style="font-size:26px">${fmt(bal())}<small>баллов</small></div></div></div>
+ ${out?'<div class="banner"><b>Витрина открыта участникам клуба.</b> <span class="muted">Заказать приз можно после входа в клуб.</span></div>':''}
+ <div class="chips">${SHELVES.map((s,i)=>`<button class="chip ${S.shelf===i?'on':''}" data-shelf="${i}">${s}</button>`).join('')}</div>
+ <div class="shop">${list.map(i=>{const can=!out&&bal()>=i.p;return `<div class="item"><div class="tile">${i.t[0]}</div><span class="eyebrow">${SHELVES[i.s]}</span><h4>${i.t}</h4><div class="buy"><b>${fmt(i.p)} баллов</b>${!out&&!can?`<span class="muted small">не хватает ${fmt(i.p-bal())}</span>`:''}</div><button class="btn ${can?'':'ghost'}" data-buy="${i.id}" ${can?'':'disabled'}>${out?'Только для клуба':can?'Заказать':'Недоступно'}</button></div>`}).join('')}</div></div>`},
+learning(){const p=me(),r=ORD[p.lvl];const lock=need=>r>=ORD[need]?`<span class="pill ok">доступно</span>`:`<span class="pill lock">с уровня ${LV[need].n}</span>`;
+ const M={out:['Ментор появится на уровне Bronze','После входа в клуб вас включат в группу опытного участника.',[]],
+ bronze:['Павел Громов','Участник клуба уровня Silver. Группа из пяти человек, встреча раз в месяц.',['27 мая, 18:00 · разбор первых сделок в складской фонд','24 июня, 18:00 · как говорить с клиентом о сроке фонда']],
+ silver:['Управляющий фондом','Личная встреча раз в квартал с разбором ваших сделок.',['10 июня, 11:00 · разбор сделок спринта II','Сентябрь · встреча по итогам спринта III']],
+ gold:['Руководитель из топ-менеджмента','Личный ментор на год. Формат встреч вы согласуете напрямую.',['3 июня, 9:30 · рабочий завтрак','Июль · встреча по итогам полугодия']]}[p.lvl];
+ return `<div class="stack"><div><span class="eyebrow">Бесплатно для участников</span><h1 class="h1">Обучение и события</h1><p class="lead">Всё, на что можно записаться или прийти. Обучение для участников бесплатное, баллы на него не тратятся.</p></div>
+ <div class="grid">
+ <div class="c8 card"><h3>Календарь</h3><span class="muted small">Ближайшие два месяца</span><div class="tw"><table class="mid"><tr><th>Дата</th><th>Событие</th><th>Для кого</th><th></th></tr>${EVENTS.slice(0,6).map((e,i)=>{const ok=r>=ORD[e[3]];return `<tr><td class="nw"><b>${e[0]}</b></td><td>${e[1]}</td><td><span class="pill ${e[3]==='bronze'?'':e[3]}">${e[2]}</span></td><td style="text-align:right">${ok?`<button class="btn ${S.rsvp[i]?'ghost':''}" data-rsvp="${i}">${S.rsvp[i]?'Вы записаны':'Записаться'}</button>`:`<button class="btn ghost" disabled aria-label="Запись недоступна: ${e[2]}">Недоступно</button>`}</td></tr>`}).join('')}</table></div></div>
+ <div class="c4 card"><span class="eyebrow">Мой ментор</span><h3>${M[0]}</h3><p class="muted">${M[1]}</p>${M[2].length?`<ul class="feed">${M[2].map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${r>=2?`<button class="btn ghost" style="margin-top:14px" data-toast="Заявка отправлена куратору клуба">Стать ментором группы Bronze</button>`:''}</div>
+ <div class="c12 card"><h3>Курсы с закрытой аналитикой</h3><div class="tw"><table class="mid"><tr><th>Курс</th><th>Уроков</th><th></th></tr>${COURSES.map((c,i)=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td style="text-align:right">${r<1?'<span class="pill lock">для клуба</span>':S.done[i]?'<span class="pill ok">пройден</span>':`<button class="btn ghost" data-course="${i}">Пройти</button>`}</td></tr>`).join('')}</table></div><p class="small muted" style="margin:12px 0 0">Курсы необязательные. Уроки по 3–5 минут с коротким тестом.</p></div>
+ </div></div>`},
+team(){const T=[['Елена Орлова',342],['Павел Громов',185],['Ксения Данилова',165],['Андрей Соколов',128],['Вера Исаева',86],['Глеб Корнилов',62],['Марина Лебедева',58],['Дарья Фомина',46],['Антон Лаптев',41],['Илья Воронов',34],['Никита Сухов',22],['Зоя Крылова',18],['Олег Тарасов',12],['Майя Юдина',9]],
+  TH=[50,100,300,1000],lv=y=>y>=1000?'platinum':y>=300?'gold':y>=100?'silver':y>=50?'bronze':'out',nxn={out:'Bronze',bronze:'Silver',silver:'Gold',gold:'Platinum'},
+  rows=T.map(t=>{const l=lv(t[1]),nt=TH.find(x=>x>t[1]),lo=TH.filter(x=>x<=t[1]).pop()||0;return{n:t[0],y:t[1],l,left:nt-t[1],to:nxn[l],pct:Math.round((t[1]-lo)/(nt-lo)*100)}}),
+  vol=rows.reduce((a,r)=>a+r.y,0),inC=rows.filter(r=>r.l!=='out').length,near=rows.slice().sort((a,b)=>a.left-b.left).slice(0,4),
+  cnt=k=>rows.filter(r=>r.l===k).length;
+ return `<div class="stack"><div><span class="eyebrow">Руководителю</span><h1 class="h1">Моя команда</h1><p class="lead">Уровень команды зависит от двух условий сразу: привлечения команды в фонды ЦАИ с начала года и числа участников клуба в ней.</p></div>
+ <div class="grid">
+  <div class="c6 card ltier" style="--lc:var(--silver)"><div class="row sp" style="align-items:flex-start"><span class="eyebrow">Уровень команды</span><span class="demo">пример</span></div><div class="lname" style="font-size:40px;margin:8px 0 6px;color:var(--silver)">Silver</div><span class="muted">До Gold нужно выполнить оба условия</span>
+   <div class="row sp" style="margin-top:18px"><span>Привлечение команды</span><b class="nw">${fmt(vol)} из 2 000 млн ₽</b></div><div class="bar" style="margin:10px 0 0"><i style="width:${Math.round(vol/2000*100)}%;background:var(--gold)"></i></div>
+   <div class="row sp" style="margin-top:16px"><span>Участников клуба</span><b class="nw">${inC} из 10</b></div><div class="bar" style="margin:10px 0 0"><i style="width:${inC*10}%;background:var(--gold)"></i></div></div>
+  <div class="c6 card"><span class="eyebrow">Команда в клубе</span><div class="num" style="font-size:40px;margin:8px 0 6px">${inC}<small>из ${rows.length} человек</small></div>${[['gold','Gold'],['silver','Silver'],['bronze','Bronze']].map(([k,n],i)=>`<div class="row sp" style="margin-top:${i?14:18}px"><span style="color:var(--${k})">${n}</span><b class="nw">${cnt(k)}</b></div><div class="bar" style="margin:8px 0 0"><i style="width:${Math.round(cnt(k)/rows.length*100)}%;background:var(--${k})"></i></div>`).join('')}
+   </div>
+ </div>
+ <div class="grid">
+  <div class="c4 card" style="align-self:start"><h3>Кому помочь в первую очередь</h3><p class="muted small" style="margin:4px 0 0">Ближе всех к следующему уровню</p><ol class="lead5">${near.map((r,i)=>`<li><span class="pos">${i+1}</span>${ava(inis(r.n),r.l)}<span class="nm2">${r.n}<br><span class="muted small">до ${r.l==='out'?'входа в клуб':r.to}</span></span><b>${r.left} млн ₽</b></li>`).join('')}</ol></div>
+  <div class="c8 card"><h3>Вся команда</h3><div class="tw"><table class="mid"><tr><th>ИК</th><th>Уровень</th><th>С начала года</th><th>До следующего уровня</th></tr>${rows.map(r=>`<tr><td><div class="row" style="flex-wrap:nowrap">${ava(inis(r.n),r.l)}<b>${r.n}</b></div></td><td>${r.l==='out'?'<span class="pill lock">вне клуба</span>':pill(r.l)}</td><td class="nw">${r.y} млн ₽</td><td style="min-width:170px"><div class="row sp small"><span class="muted">${r.l==='out'?'Bronze':r.to}</span><b class="nw">${r.left} млн ₽</b></div><div class="bar" style="margin-top:6px"><i style="width:${r.pct}%"></i></div></td></tr>`).join('')}</table></div></div>
+ </div>
+ </div>`},
+lpriv(){const cur='silver',L=[['bronze','от 500 млн ₽ и от 3 участников клуба',['Страница «Моя команда» на портале','Значок руководителя команды клуба на портале','Поздравление от Николая Антипова при переходе команды на уровень','Приглашение на встречи клуба и годовое мероприятие']],['silver','от 1 млрд ₽ и от 6 участников клуба',['Управляющий фондом проводит разбор продукта для вашей команды','Завтраки с управляющими фондов','Семинары клуба с внешними экспертами']],['gold','от 2 млрд ₽ и от 10 участников клуба',['Выездная стратегическая сессия','Участие в продуктовом совете по новым фондам','Награждение на сцене годового мероприятия']]];
+ return `<div class="stack"><div><span class="eyebrow">Руководителю</span><h1 class="h1">Привилегии</h1><p class="lead">Руководитель получает привилегии за уровень своей команды. Каждый уровень сохраняет всё, что дают предыдущие, и добавляет своё.</p></div>
+ <div class="grid">${L.map(l=>{const st=ORD[l[0]]<ORD[cur]?'пройден':l[0]===cur?'уровень вашей команды':'впереди';return `<div class="c4 card ${l[0]===cur?'ltier':''}" style="--lc:${LV[l[0]].c}"><div class="row sp" style="align-items:flex-start"><span class="eyebrow">Команда</span><span class="pill ${l[0]===cur?'ok':'lock'}">${st}</span></div><div class="lname" style="font-size:34px;margin:8px 0 6px;color:${LV[l[0]].c}">${LV[l[0]].n}</div><span class="muted small">${l[1]}</span><ul style="margin:16px 0 0;padding-left:18px;display:grid;gap:9px">${l[2].map(t=>`<li>${t}</li>`).join('')}</ul></div>`}).join('')}</div>
+ </div>`},
+rules(){const Q=[['Как попасть в клуб','Привлечь в фонды ЦАИ от 50 млн ₽ с начала календарного года. Считается чистое привлечение: новые для ЦАИ деньги за вычетом выводов. Перевод из продуктов других подразделений и других компаний считается, перевод между фондами ЦАИ не считается. Если клиент вывел деньги при погашении фонда ЦАИ и не вернул их в продукты ЦАИ, эта сумма вычитается.'],['Какие фонды идут в зачёт','ЗПИФ недвижимости «Велнес коллекция», «Промышленные парки», «Складская недвижимость» и фонд «Брэйнбокс».'],['Когда присваивается уровень','Сразу, как только привлечение с начала года дошло до порога: 50 млн ₽ для Bronze, 100 млн ₽ для Silver, 300 млн ₽ для Gold, 1 млрд ₽ для Platinum.'],['Может ли уровень снизиться','В 2027 году нет: уровень только растёт. Как уровни переходят на 2028 год, клуб объявит в четвёртом квартале 2027 года.'],['Есть ли уровень выше Gold','Да, Platinum: от 1 млрд ₽ привлечения за год.'],['За что начисляются баллы','За закрытые ступени спринта: от 15 до 50 тыс. баллов за ступень, до 260 тыс. за спринт. Один балл равен одному рублю на витрине.'],['Можно ли обменять баллы на деньги','Нет. Баллы тратятся только на витрине и другим участникам не передаются.'],['Кто получает призы спринта','Трое участников с наибольшим привлечением за квартал: 250, 150 и 100 тыс. ₽. Призы вручаем на встрече клуба после квартала.'],['Как считаются очки Лиги чемпионов','Очко за каждую закрытую ступень спринта, в четвёртом спринте очки удваиваются. Пример: 4 ступени в первом спринте, 5 во втором, 3 в третьем и 6 в четвёртом дают 4 + 5 + 3 + 6 × 2 = 24 очка. Новичкам очки идут только за спринты, в которых они уже были в клубе. Призы лиги: 450, 350 и 250 тыс. ₽ за первые три места и 100 тыс. ₽ в номинации «Прорыв года».'],['Что видит ИК, который не в клубе','Все разделы портала и свою шкалу до входа в клуб. Баллы, призы и привилегии доступны только участникам.']];
+ return `<div class="stack"><div><span class="eyebrow">Как это считается</span><h1 class="h1">Правила клуба</h1></div>
+ <div class="card">${Q.map((q,i)=>`<details ${i===Q.length-1?'style="border:0;padding-bottom:0"':''}><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')}</div>
+ <div class="grid"><div class="c6 card"><h3>Ступени спринта</h3><div class="tw"><table><tr><th>Ступень</th><th>С начала квартала</th><th>Награда</th></tr>${STEPS.map((s,i)=>`<tr><td>${i+1}</td><td>${CUM[i]} млн ₽</td><td>${fmt(REW[i])} баллов, 1 очко лиги${i===7?', знак спринта':''}</td></tr>`).join('')}</table></div></div>
+ <div class="c6 card"><h3>Ритм года</h3><div class="tw"><table><tr><th>Когда</th><th>Что происходит</th></tr><tr><td>За две недели до квартала</td><td>Николай объявляет новый спринт</td></tr><tr><td>В течение квартала</td><td>Шкала заполняется, баллы приходят сразу, уровень повышается при достижении порога</td></tr><tr><td>В месяц после квартала</td><td>One-off бонус, встреча клуба, денежные призы спринта, обновление таблицы лиги</td></tr><tr><td>Четвёртый квартал</td><td>Двойные очки лиги</td></tr><tr><td>После окончания года</td><td>Grade bonus и годовое мероприятие с наградами лиги</td></tr></table></div></div></div></div>`}
+};
+
+/* ---------- каркас ---------- */
+const NAV=[['home','Мой профиль'],['feed','Лента клуба'],['season','Спринт','II'],['league','Лига чемпионов'],['levels','Привилегии'],['learning','Обучение и события'],['shop','Витрина'],['rules','Правила']];
+const LNAV=[['team','Моя команда'],['feed','Лента клуба'],['season','Спринт','II'],['league','Лига чемпионов'],['lpriv','Привилегии'],['rules','Правила']];
+const nav=()=>S.lead?LNAV:NAV;
+function page(){const h=location.hash.replace('#','');return nav().some(n=>n[0]===h)?h:S.lead?'team':'home'}
+function render(){
+  const pg=page(),p=me();
+  $('nav').innerHTML=nav().map(n=>n.length===1?`<hr>`:`<a href="#${n[0]}" class="${n[0]===pg?'on':''}" ${n[0]===pg?'aria-current="page"':''}>${n[1]}${n[2]?`<i>${n[2]}</i>`:''}</a>`).join('');
+  document.title=nav().find(n=>n[0]===pg)[1]+' · Alfa Real Estate Club';
+  $('roles').innerHTML=Object.keys(P).map(k=>`<button class="${k===S.role&&!S.lead?'on':''}" data-role="${k}">${LV[k].n}</button>`).join('')+`<button class="${S.lead?'on':''}" data-role="lead">Руководитель</button>`;
+  $('meAva').className='ava '+(S.lead?'silver':p.lvl);$('meAva').textContent=S.lead?'СБ':p.ini;
+  $('view').innerHTML=PAGES[pg]();
+  $('rail').classList.remove('open');
+}
+function calc(){const y=+$('cy').value||0,d=+$('cd').value||0;const g=Math.floor(y/100)*100,o=d>=100?Math.min(Math.floor(d/100)*100,1000):0;
+  $('rg').textContent=fmt(g)+' тыс. ₽';$('ro').textContent=fmt(o)+' тыс. ₽';$('rt').textContent=fmt(g+o)+' тыс. ₽'}
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2600)}
+let lastFocus=null;
+function modal(html){lastFocus=document.activeElement;$('sheet').innerHTML=html;$('modal').classList.add('open');const b=$('sheet').querySelector('button');if(b)b.focus()}
+function closeModal(){if(!$('modal').classList.contains('open'))return;$('modal').classList.remove('open');if(lastFocus&&document.contains(lastFocus))lastFocus.focus()}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-like],[data-ff],[data-lb],[data-lv],[data-role],[data-shelf],[data-buy],[data-confirm],[data-close],[data-course],[data-rsvp],[data-lvlf],[data-member],[data-toast],[data-go]');
+  if(e.target===$('modal'))closeModal();
+  if(!e.target.closest('#bell,#pop'))$('pop').style.display='none';
+  if(!e.target.closest('.search'))$('sres').style.display='none';
+  if(!t)return;const d=t.dataset;
+  if(d.like){S.likes[d.like]=!S.likes[d.like];render()}
+  if(d.ff){S.ff=d.ff;render()}
+  if(d.lb){S.lb=d.lb;render()}
+  if(d.lv){S.lv=d.lv;render()}
+  if(d.role==='lead'){S.lead=true;render();toast('Вы смотрите портал как руководитель')}else if(d.role){S.lead=false;S.role=d.role;S.orders=[];S.lv=null;render();toast('Вы смотрите портал как '+LV[d.role].n)}
+  if(d.shelf){S.shelf=+d.shelf;render()}
+  if(d.lvlf){S.lvlF=d.lvlf;render()}
+  if(d.buy){const i=ITEMS[+d.buy];modal(`<span class="eyebrow">Заказ с витрины</span><h2 class="h2" style="margin:6px 0 10px">${i.t}</h2><p class="muted">С баланса спишется ${fmt(i.p)} баллов. После заказа останется ${fmt(bal()-i.p)}.</p><div class="row" style="margin-top:18px"><button class="btn red" data-confirm="${i.id}">Заказать за ${fmt(i.p)} баллов</button><button class="btn ghost" data-close="1">Отмена</button></div>`)}
+  if(d.confirm){const i=ITEMS[+d.confirm];me().spent+=i.p;S.orders.unshift(i);closeModal();render();toast('Заказ оформлен. Он появился в профиле: '+i.t)}
+  if(d.close)closeModal();
+  if(d.course){S.done[+d.course]=1;render();toast('Курс пройден')}
+  if(d.rsvp){S.rsvp[+d.rsvp]=!S.rsvp[+d.rsvp];render();toast(S.rsvp[+d.rsvp]?'Вы записаны на событие':'Запись отменена')}
+  if(d.toast)toast(d.toast);
+  if(d.go){location.hash=d.go;$('sres').style.display='none';$('q').value=''}
+  if(d.member){const r=league().find(x=>x.n===d.member);modal(`<div class="row">${ava(inis(r.n),r.l)}<div><h2 class="h2">${r.n}</h2>${pill(r.l)}</div></div><hr class="hr" style="margin:16px 0"><div class="row" style="gap:28px"><div><span class="eyebrow">Лига чемпионов</span><div class="num" style="font-size:26px">${r.pos}<small>место</small></div></div><div><span class="eyebrow">Очки</span><div class="num" style="font-size:26px">${r.t}</div></div><div><span class="eyebrow">Спринт II</span><div class="num" style="font-size:26px">${r.b}<small>ступеней</small></div></div></div><div class="row" style="margin-top:16px"><button class="btn" data-toast="Поздравление отправлено">Поздравить</button><button class="btn ghost" data-close="1">Закрыть</button></div>`)}
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='cy'||e.target.id==='cd')calc();
+  if(e.target.id==='q'){const q=e.target.value.trim().toLowerCase(),box=$('sres');if(q.length<2){box.style.display='none';return}
+    const res=[];NAV.filter(n=>n.length>1&&n[1].toLowerCase().includes(q)).forEach(n=>res.push([n[0],'Раздел: '+n[1]]));
+    ITEMS.filter(i=>i.t.toLowerCase().includes(q)).slice(0,4).forEach(i=>res.push(['shop','Витрина: '+i.t]));
+    league().filter(r=>r.n.toLowerCase().includes(q)).slice(0,4).forEach(r=>res.push(['league','Участник: '+r.n]));
+    box.innerHTML=res.length?res.map(r=>`<button data-go="${r[0]}">${r[1]}</button>`).join(''):'<div class="muted" style="padding:8px 10px">Ничего не найдено</div>';box.style.display='block'}
+});
+$('bell').onclick=()=>{const p=$('pop');p.innerHTML=['<b>Ступень закрыта.</b> Баллы за третью ступень спринта начислены','<b>Через 6 дней</b> разбор продукта: складская недвижимость','<b>Лига чемпионов обновлена.</b> Посмотрите своё место в таблице'].map(x=>`<div>${x}</div>`).join('');p.style.display=p.style.display==='block'?'none':'block';$('belln').style.display='none'};
+$('meBtn').onclick=()=>location.hash='home';
+$('burger').onclick=()=>$('rail').classList.toggle('open');
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();$('pop').style.display='none';$('sres').style.display='none'}
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('tr.click')){e.preventDefault();e.target.click()}
+  if(e.key==='Enter'&&e.target.id==='q'){const f=$('sres').querySelector('button');if(f)f.click()}});
+window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
+render();
+</script>
+</body>
+</html>
