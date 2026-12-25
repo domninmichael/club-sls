@@ -14,7 +14,7 @@
   --ink:#F4F0E8; --panel:#ffffff; --panel2:#F8F5EF; --raise:#E6DFD5;
   --line:rgba(43,43,41,.12); --line2:rgba(43,43,41,.24);
   --text:#2B2B29; --muted:#6f6b64; --faint:#9a968f;
-  --champ:#2B2B29; --champ-ink:#F4F0E8; --club:#7B2434; --red:#7B2434; --ok:#1d8a4e;
+  --champ:#2B2B29; --champ-ink:#F4F0E8; --club:#B5563A; --red:#B5563A; --ok:#1d8a4e;
   --bronze:#a8703d; --silver:#7f8792; --gold:#b8902f; --platinum:#3f97a6;
   --display:"Onest","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --body:"Onest","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -123,19 +123,19 @@ main{padding:28px;max-width:1240px;width:100%;margin:0 auto}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 th{white-space:nowrap;font:500 12px/1.3 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--faint);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
 td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
-tr.you td{background:rgba(123,36,52,.07)}
+tr.you td{background:rgba(181,86,58,.07)}
 .tw{overflow-x:auto}
 .locked{position:relative}
-.banner{border:1px solid var(--line2);background:linear-gradient(120deg,rgba(123,36,52,.10),transparent 60%);border-radius:18px;padding:18px 22px}
+.banner{border:1px solid var(--line2);background:linear-gradient(120deg,rgba(181,86,58,.10),transparent 60%);border-radius:18px;padding:18px 22px}
 /* членская карта */
 .mcard{border-radius:22px;padding:24px;min-height:210px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;border:1px solid var(--line2);
-  background:radial-gradient(120% 140% at 0% 0%,var(--tint,rgba(123,36,52,.22)),transparent 55%),linear-gradient(135deg,#4a4a47,#2B2B29)}
-.mcard::after{content:"";position:absolute;right:-70px;top:-70px;width:240px;height:240px;border-radius:50%;border:1px solid var(--line2);box-shadow:0 0 0 34px rgba(123,36,52,.035),0 0 0 70px rgba(123,36,52,.025)}
+  background:radial-gradient(120% 140% at 0% 0%,var(--tint,rgba(181,86,58,.22)),transparent 55%),linear-gradient(135deg,#4a4a47,#2B2B29)}
+.mcard::after{content:"";position:absolute;right:-70px;top:-70px;width:240px;height:240px;border-radius:50%;border:1px solid var(--line2);box-shadow:0 0 0 34px rgba(181,86,58,.035),0 0 0 70px rgba(181,86,58,.025)}
 .mwrap{display:flex}.mwrap .mcard{flex:1;min-height:0}
 .mfoot{margin-top:16px;display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--muted);position:relative;z-index:1}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}.stats .num{font-size:28px;margin-top:4px}.stats.s4{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px 24px}.stats .num.sm{font-size:20px;line-height:1.3;margin:6px 0 2px}
 @media (max-width:800px){.stats.s4{display:grid;grid-template-columns:repeat(2,1fr)}}
-tr.click{cursor:pointer}tr.click:focus-visible{outline:2px solid var(--champ);outline-offset:-2px}tr.click:hover td{background:rgba(123,36,52,.05)}
+tr.click{cursor:pointer}tr.click:focus-visible{outline:2px solid var(--champ);outline-offset:-2px}tr.click:hover td{background:rgba(181,86,58,.05)}
 .dots{display:inline-flex;gap:3px}.dots i{width:14px;height:8px;border-radius:3px;background:var(--raise)}.dots i.on{background:var(--champ)}
 .secret{margin-top:6px;height:64px;border-radius:14px;border:1px dashed var(--line2);display:grid;place-items:center;font:600 32px/1 var(--display);color:var(--champ);background:var(--panel2)}
 .tkt{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);vertical-align:middle;margin-left:4px}
@@ -144,12 +144,12 @@ tr.click{cursor:pointer}tr.click:focus-visible{outline:2px solid var(--champ);ou
 /* шкала спринта: ширина ступени пропорциональна её объёму */
 .scale{display:flex;gap:6px;align-items:stretch}
 .st{flex-grow:var(--g);flex-basis:0;min-width:66px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 8px 8px;position:relative;overflow:hidden;text-align:left}
-.st .f{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,rgba(123,36,52,.30),rgba(123,36,52,.14));width:var(--w,0%)}
+.st .f{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,rgba(181,86,58,.30),rgba(181,86,58,.14));width:var(--w,0%)}
 .st>*:not(.f){position:relative}
 .st b{font:600 18px/1 var(--display);display:block}
 .st span{display:block;font-size:12.5px;color:var(--text);opacity:.85;margin-top:5px;white-space:nowrap}
 .st.done{border-color:var(--champ)}.st.done b{color:var(--champ)}
-.st.draw::before{content:"";position:absolute;top:8px;right:8px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.st.draw::before{content:"";position:absolute;top:9px;right:9px;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--club);box-sizing:border-box}.st.draw.done::before{background:var(--club)}.chd{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--club);margin-right:8px}
 @media (max-width:700px){.scale{flex-wrap:wrap}.st{flex-basis:22%}}
 .bar{height:8px;background:var(--panel2);border-radius:8px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--champ);border-radius:8px}
@@ -193,7 +193,7 @@ details p{color:var(--muted);margin:10px 0 0;max-width:70ch}
 .card.ltier{border-color:color-mix(in srgb,var(--lc) 60%,transparent);background:linear-gradient(140deg,color-mix(in srgb,var(--lc) 18%,transparent),var(--panel) 70%)}
 .lname{font:700 24px/1.1 var(--display);color:var(--lc);letter-spacing:-.02em}
 .lrange{color:var(--muted);font-size:15px}
-.cdown{padding:18px 22px;min-width:260px;border-color:var(--line2);background:linear-gradient(140deg,rgba(123,36,52,.12),var(--panel) 70%)}
+.cdown{padding:18px 22px;min-width:260px;border-color:var(--line2);background:linear-gradient(140deg,rgba(181,86,58,.12),var(--panel) 70%)}
 .cdown .num{font-size:56px;line-height:1;color:var(--champ);margin:8px 0 14px}
 .pgrid{display:flex;flex-direction:column}
 .stats.s4.tstats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
@@ -223,7 +223,7 @@ ol.lead5{list-style:none;margin:10px 0 0;padding:0}
 .lead5 li{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .lead5 li:last-child{border-bottom:0;padding-bottom:0}
 .lead5 li.gap{padding:6px 0 2px;border-bottom:0;color:var(--faint);line-height:1;font-size:18px}
-.lead5 li.you{background:rgba(123,36,52,.07);margin:0 -10px;padding:10px;border-radius:10px;border-bottom-color:transparent}
+.lead5 li.you{background:rgba(181,86,58,.07);margin:0 -10px;padding:10px;border-radius:10px;border-bottom-color:transparent}
 .lead5 li.you .pos{color:var(--champ)}
 .lead5 li .pos{width:14px;flex:none;color:var(--faint);font-variant-numeric:tabular-nums}
 .lead5 li .nm2{flex:1;min-width:0}
@@ -232,7 +232,7 @@ ol.lead5{list-style:none;margin:10px 0 0;padding:0}
 .lead5 .ava{width:32px;height:32px;font-size:12px}
 .mv{flex:none;font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}.mv.up{color:#1d8a4e}.mv.dn{color:#a05a3a}
 .kv{margin-top:14px}.kv>div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}.kv>div:last-child{border-bottom:0;padding-bottom:0}.kv b{white-space:nowrap;font-variant-numeric:tabular-nums}
-.lprz{display:grid;grid-template-columns:1.45fr 1fr 1fr 1fr;gap:16px}
+.lprz{display:grid;grid-template-columns:1.45fr 1fr 1fr;gap:16px}
 .lp{position:relative;overflow:hidden;display:flex;flex-direction:column;min-width:0;padding:22px;border-radius:18px;border:1px solid var(--line);border-top:2px solid var(--a);background:linear-gradient(165deg,color-mix(in srgb,var(--a) 13%,var(--panel)) 0%,var(--panel) 62%)}
 .lp .eyebrow{color:var(--a)}
 .lp h3{font-size:19px;line-height:1.25;margin:8px 0 18px;max-width:14em;position:relative}
@@ -240,7 +240,7 @@ ol.lead5{list-style:none;margin:10px 0 0;padding:0}
 .lp .amt small{font-size:15px;font-weight:500;color:var(--muted);margin-left:8px;letter-spacing:0}
 .lp p{margin:8px 0 0;color:var(--muted);font-size:14px;line-height:1.4;position:relative}
 .lp .wm{position:absolute;right:-6px;bottom:-34px;font:700 170px/1 var(--display);color:var(--a);opacity:.09;pointer-events:none}
-.lp1 h3{font-size:24px}.lp1 .amt{font-size:54px;color:var(--a)}.lp1 .wm{font-size:230px;opacity:.12}
+.lp1 h3{font-size:24px}.lp1 .amt{font-size:54px;color:var(--a)}.lp1 .wm{font-size:170px;right:14px;opacity:.12}
 @media (max-width:1100px){.lprz{grid-template-columns:1fr 1fr}.lp1{grid-column:span 2}}
 @media (max-width:560px){.lprz{grid-template-columns:1fr}.lp1{grid-column:auto}}
 .pod{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:12px;align-items:end;max-width:720px;margin:18px auto 0}
@@ -250,11 +250,11 @@ ol.lead5{list-style:none;margin:10px 0 0;padding:0}
 .pod .p1 .ava{width:66px;height:66px;font-size:21px}
 .pod .nm{font-weight:600;line-height:1.25;overflow-wrap:anywhere}
 .pod .pts{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
-.pod .base{width:100%;margin-top:6px;border-radius:12px 12px 0 0;border:1px solid var(--line);border-bottom:0;background:linear-gradient(180deg,rgba(123,36,52,.13),rgba(123,36,52,.02));display:grid;place-items:center;font:600 28px/1 var(--body);color:var(--faint)}
+.pod .base{width:100%;margin-top:6px;border-radius:12px 12px 0 0;border:1px solid var(--line);border-bottom:0;background:linear-gradient(180deg,rgba(181,86,58,.13),rgba(181,86,58,.02));display:grid;place-items:center;font:600 28px/1 var(--body);color:var(--faint)}
 .pod .p1 .base{height:104px;color:var(--champ);border-color:var(--line2)}
 .pod .p2 .base{height:72px}
 .pod .p3 .base{height:50px}
-.hero{display:flex;align-items:stretch;border-radius:22px;overflow:hidden;border:1px solid var(--line2);background:linear-gradient(120deg,rgba(123,36,52,.14),var(--panel) 55%)}
+.hero{display:flex;align-items:stretch;border-radius:22px;overflow:hidden;border:1px solid var(--line2);background:linear-gradient(120deg,rgba(181,86,58,.14),var(--panel) 55%)}
 .hero img{width:230px;flex:none;object-fit:cover;object-position:center top;display:block}
 .hero .htxt{padding:26px 30px;display:flex;flex-direction:column;gap:10px;justify-content:center;min-width:0}
 .hero p{margin:0;color:var(--muted);max-width:68ch}
@@ -281,7 +281,7 @@ label{font-size:14px;color:var(--muted);display:block;margin-bottom:6px}
 .mcard::after{box-shadow:0 0 0 34px rgba(244,240,232,.04),0 0 0 70px rgba(244,240,232,.03)}
 .mcard .bar{background:rgba(244,240,232,.18)}.mcard .bar i{background:#F4F0E8}
 .mcard .lvl{color:color-mix(in srgb,var(--lv) 55%,#F4F0E8)}
-.st .f{background:rgba(123,36,52,.16)}
+.st .f{background:rgba(181,86,58,.16)}
 .toast{background:#2B2B29;color:#F4F0E8}
 .btn.ghost{border-color:var(--club);color:var(--club)}.btn.ghost[disabled]{border-color:var(--line2);color:var(--faint)}
 .modal{background:rgba(43,43,41,.5)}
@@ -293,13 +293,13 @@ label{font-size:14px;color:var(--muted);display:block;margin-bottom:6px}
 
 <script>
 /* ---------- данные (вымышленные) ---------- */
-const STEPS=[10,15,20,25,30,35,40,45], CUM=[10,25,45,70,100,135,175,220], REW=[15000,20000,25000,30000,35000,40000,45000,50000];
+const STEPS=[10,15,20,25,30,35,40,45], CUM=[10,25,45,70,100,135,175,220], REW=[13000,17000,21000,26000,30000,34000,38000,43000];
 const LV={out:{n:'Вне клуба',c:'#8a8f99'},bronze:{n:'Bronze',c:'var(--bronze)',from:50,to:100},silver:{n:'Silver',c:'var(--silver)',from:100,to:300},gold:{n:'Gold',c:'var(--gold)',from:300,to:1000},platinum:{n:'Platinum',c:'var(--platinum)',from:1000,to:null}};
 const P={
  out:{name:'Илья Воронов',ini:'ИВ',lvl:'out',year:34,s1:22,s2:12,pts:0,spent:0,inClub:[0,0],since:null},
- bronze:{name:'Марина Лебедева',ini:'МЛ',lvl:'bronze',year:58,s1:32,s2:26,pts:35000,spent:0,inClub:[0,1],since:'21 апреля 2027'},
- silver:{name:'Андрей Соколов',ini:'АС',lvl:'silver',year:128,s1:76,s2:52,pts:150000,spent:30000,inClub:[1,1],since:'9 февраля 2027'},
- gold:{name:'Елена Орлова',ini:'ЕО',lvl:'gold',year:342,s1:190,s2:152,pts:375000,spent:100000,inClub:[1,1],since:'1 января 2027'}
+ bronze:{name:'Марина Лебедева',ini:'МЛ',lvl:'bronze',year:58,s1:32,s2:26,pts:30000,spent:0,inClub:[0,1],since:'21 апреля 2027'},
+ silver:{name:'Андрей Соколов',ini:'АС',lvl:'silver',year:128,s1:76,s2:52,pts:128000,spent:30000,inClub:[1,1],since:'9 февраля 2027'},
+ gold:{name:'Елена Орлова',ini:'ЕО',lvl:'gold',year:342,s1:190,s2:152,pts:320000,spent:100000,inClub:[1,1],since:'1 января 2027'}
 };
 const closed=v=>CUM.filter(c=>v>=c).length;
 const OTHERS=[['Дмитрий Арсеньев','gold',230,160,95],['Ольга Ветрова','gold',140,180,120],['Павел Громов','silver',105,80,45],['Ксения Данилова','silver',75,90,60],['Роман Ершов','silver',50,120,70],['Наталья Жукова','silver',85,30,18],['Тимур Закиров','silver',40,65,35],['Вера Исаева','bronze',44,40,22],['Глеб Корнилов','bronze',42,20,12],['Алина Мельникова','bronze',22,38,25],['Степан Новиков','bronze',30,24,14],['Юлия Панова','bronze',24,32,20],['Артём Рябов','bronze',28,24,15],['Инна Соболева','bronze',45,8,8]];
@@ -328,7 +328,7 @@ const inis=n=>n.split(' ').map(x=>x[0]).join('');
 function scale(v,big){
   let h='<div class="scale" role="img" aria-label="Шкала спринта: закрыто '+closed(v)+' из 8 ступеней">';
   STEPS.forEach((s,i)=>{const lo=i?CUM[i-1]:0;const w=Math.max(0,Math.min(1,(v-lo)/s));
-    h+=`<div class="st ${w>=1?'done':''}" style="--g:${s};--w:${Math.round(w*100)}%"><i class="f"></i><b>${i+1}</b><span>${CUM[i]} млн</span>${big?`<span>${REW[i]/1000} тыс.</span>`:''}</div>`});
+    h+=`<div class="st ${w>=1?'done':''}${big&&i?' draw':''}"${big&&i?' title="Ступень даёт шанс в розыгрыше призов"':''} style="--g:${s};--w:${Math.round(w*100)}%"><i class="f"></i><b>${i+1}</b><span>${CUM[i]} млн</span>${big?`<span>${REW[i]/1000} тыс.</span>`:''}</div>`});
   return h+'</div>';
 }
 function league(){
@@ -381,12 +381,12 @@ home(){const p=me(),nl=nextLevel(p),lg=league(),mine=lg.find(r=>r.you),n=closed(
   </div>`},
 feed(){const lg=league(),f=S.ff||'all',by=S.lb||'s',val=x=>by==='s'?x.v2:x.v1+x.v2,top=lg.slice().sort((x,y)=>val(y)-val(x)),mi=top.findIndex(x=>x.you);
  const POSTS=[
- ['news','Николай Антипов','НА','photo','Спринт II: до итогов 47 дней','Трое участников с наибольшим привлечением за квартал получат денежные призы: 250, 150 и 100 тыс. ₽. Итоги 2 июля.','сегодня',12],
- ['congrats','Елена Орлова','ЕО','gold','Закрыла шестую ступень спринта','За шесть ступеней Елена получила 165 тыс. баллов и шесть очков лиги.','сегодня',9],
- ['congrats','Роман Ершов','РЕ','silver','Закрыл пятую ступень спринта','За пять ступеней Роман получил 125 тыс. баллов и пять очков лиги.','вчера',6],
+ ['news','Николай Антипов','НА','photo','Спринт II: до розыгрыша 47 дней','Три денежных приза, 250, 200 и 150 тыс. ₽, разыграем 2 июля. Начиная со второй ступени каждая закрытая ступень даёт один шанс.','сегодня',12],
+ ['congrats','Елена Орлова','ЕО','gold','Закрыла шестую ступень спринта','За шесть ступеней Елена получила 141 тыс. баллов и шесть очков лиги.','сегодня',9],
+ ['congrats','Роман Ершов','РЕ','silver','Закрыл пятую ступень спринта','За пять ступеней Роман получил 107 тыс. баллов и пять очков лиги.','вчера',6],
  ['news','Клуб','A','','Открыта запись на семинар 27 мая','«Переговоры с состоятельными клиентами», ведёт внешний эксперт. Для всех участников. Запись в разделе «Обучение и события».','12 мая',4],
  ['congrats','Марина Лебедева','МЛ','bronze','Вошла в клуб','Николай поздравил Марину с уровнем Bronze. Приветственный набор уже в пути.','21 апреля',15],
- ['news','Николай Антипов','НА','photo','Итоги спринта I','Знак спринта получил Дмитрий Арсеньев: все восемь ступеней за квартал. Денежные призы получили трое лучших по привлечению.','5 апреля',21],
+ ['news','Николай Антипов','НА','photo','Итоги спринта I','Знак спринта получил Дмитрий Арсеньев: все восемь ступеней за квартал. Денежные призы разыграли между участниками.','5 апреля',21],
  ['congrats','Андрей Соколов','АС','silver','Перешёл на уровень Silver','Андрей набрал 100 млн ₽ с начала года. Теперь ему доступны завтраки с управляющими фондов и серебряный значок.','9 февраля',11]];
  const tag={news:'Новость',congrats:'Поздравление'};
  const list=POSTS.map((p,i)=>({p,i}));
@@ -403,7 +403,7 @@ feed(){const lg=league(),f=S.ff||'all',by=S.lb||'s',val=x=>by==='s'?x.v2:x.v1+x.
   </div>
  </div></div>`},
 season(){const lg=league().slice().sort((x,y)=>y.v2-x.v2||x.pos-y.pos);const p=me(),out=p.lvl==='out',n=out?0:closed(p.s2),myi=lg.findIndex(r=>r.you),tmr=lg.filter(r=>r.tm);
-  return `<div class="stack"><div class="row sp" style="align-items:flex-end;gap:18px"><div style="flex:1;min-width:260px"><span class="eyebrow">Квартальный турнир · 2027</span><h1 class="h1">Спринт II</h1><p class="lead" style="margin-bottom:0">${S.lead?'Восемь ступеней за квартал: за каждую закрытую ступень ИК получает баллы и очко лиги. Трое лучших по привлечению получают денежные призы.':'Восемь ступеней за квартал: закрывайте ступени, получайте баллы и очки лиги. Трое лучших по привлечению получают денежные призы.'}</p></div>
+  return `<div class="stack"><div class="row sp" style="align-items:flex-end;gap:18px"><div style="flex:1;min-width:260px"><span class="eyebrow">Квартальный турнир · 2027</span><h1 class="h1">Спринт II</h1><p class="lead" style="margin-bottom:0">${S.lead?'Восемь ступеней за квартал: за каждую закрытую ступень ИК получает баллы и очко лиги. Три денежных приза разыгрываются между участниками.':'Восемь ступеней за квартал: закрывайте ступени, получайте баллы и очки лиги. Три денежных приза разыгрываются между участниками.'}</p></div>
   </div>
   <div class="grid">
    ${S.lead?`<div class="c12 card ltier" style="--lc:var(--champ)"><div class="row sp" style="margin-bottom:6px"><h3 style="margin:0">Моя команда</h3><span class="pill">${tmr.length} участников клуба</span></div>
@@ -412,15 +412,16 @@ season(){const lg=league().slice().sort((x,y)=>y.v2-x.v2||x.pos-y.pos);const p=m
    `:`   ${out?'<div class="c12 banner"><b>Вы пока не в клубе.</b> <span class="muted">Шкала начнёт заполняться, когда вы наберёте 50 млн ₽ с начала года. В спринте входа привлечение считается с начала квартала.</span></div>':''}
    <div class="c8 card"><div class="row sp" style="margin-bottom:14px"><h3 style="margin:0">Мой прогресс</h3><span class="muted">${n} из 8 ступеней</span></div>
     ${scale(out?0:p.s2,true)}
-    <div class="stats s4"><div><span class="eyebrow">Привлечено</span><div class="num">${out?0:p.s2}<small>млн ₽</small></div></div><div><span class="eyebrow">Баллы</span><div class="num">${fmt(REW.slice(0,n).reduce((a,b)=>a+b,0))}</div></div><div><span class="eyebrow">Место в спринте</span><div class="num">${myi>=0?myi+1:"—"}${myi>=0?`<small>из ${lg.length}</small>`:""}</div></div><div><span class="eyebrow">До конца</span><div class="num">47<small>дней</small></div></div></div>
+    <p class="muted small" style="margin:10px 0 0"><i class="chd"></i>Шанс в розыгрыше призов</p>
+    <div class="stats s4"><div><span class="eyebrow">Привлечено</span><div class="num">${out?0:p.s2}<small>млн ₽</small></div></div><div><span class="eyebrow">Баллы</span><div class="num">${fmt(REW.slice(0,n).reduce((a,b)=>a+b,0))}</div></div><div><span class="eyebrow">Шансы в розыгрыше</span><div class="num">${out?0:Math.max(0,n-1)}<small>из 7</small></div></div><div><span class="eyebrow">До конца</span><div class="num">47<small>дней</small></div></div></div>
     </div>`}
-   ${S.lead?'':`<div class="c4 card"><span class="eyebrow">Итоги 2 июля</span><h3>Призы спринта</h3><ol class="lead5"><li><span class="pos">1</span><span class="nm2">Первое место</span><b>250 тыс. ₽</b></li><li><span class="pos">2</span><span class="nm2">Второе место</span><b>150 тыс. ₽</b></li><li><span class="pos">3</span><span class="nm2">Третье место</span><b>100 тыс. ₽</b></li></ol><p class="muted small" style="margin:14px 0 0">Денежные призы получают трое участников с наибольшим привлечением за квартал. Вручаем на встрече клуба.</p></div>`}
+   ${S.lead?'':`<div class="c4 card"><span class="eyebrow">Розыгрыш 2 июля</span><h3>Призы спринта</h3><ol class="lead5"><li><span class="pos">1</span><span class="nm2">Первый приз</span><b>250 тыс. ₽</b></li><li><span class="pos">2</span><span class="nm2">Второй приз</span><b>200 тыс. ₽</b></li><li><span class="pos">3</span><span class="nm2">Третий приз</span><b>150 тыс. ₽</b></li></ol><p class="muted small" style="margin:14px 0 0">Призы разыгрываются. Начиная со второй ступени каждая закрытая ступень даёт один шанс: ваше имя ещё раз попадает в общую корзину. За спринт можно получить до 7 шансов. Вручаем на встрече клуба.</p></div>`}
    ${S.lead?'':`<div class="c12 card"><h3>Таблица спринта</h3><div class="tw"><table class="mid"><tr><th>Место</th><th>Участник</th><th>Ступени</th><th>Привлечено</th></tr>
     ${lg.map((r,i)=>{const m=[0,1,-1,2,0,-2,1,0,-1,0,3,-1,0,-2,1,0,0][i]||0;return `<tr class="click ${r.you||r.tm?'you':''}" data-member="${r.n}" tabindex="0" role="button" aria-label="Карточка участника: ${r.n}"><td class="nw">${i+1}<span class="mv ${m>0?'up':m<0?'dn':''}" title="Движение за неделю" style="margin-left:10px">${m>0?'▲'+m:m<0?'▼'+(-m):'—'}</span></td><td><div class="row" style="flex-wrap:nowrap">${ava(inis(r.n),r.l)}<span class="nw">${r.n}${r.you?' <span class="pill">вы</span>':''}${r.tm?' <span class="pill">моя команда</span>':''}</span></div></td><td><div class="row" style="flex-wrap:nowrap;gap:10px"><span class="dots">${STEPS.map((_,k)=>`<i class="${k<r.b?'on':''}"></i>`).join('')}</span><b>${r.b}</b></div></td><td class="nw">${r.v2} млн ₽</td></tr>`}).join('')}</table></div></div>`}</div></div>`},
 league(){const lg=league(),tmr=lg.filter(r=>r.tm),pl=n=>n%10===1&&n%100!==11?'очко':[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?'очка':'очков';
   return `<div class="stack"><div><span class="eyebrow">Годовой турнир · 2027</span><h1 class="h1">Лига чемпионов</h1><p class="lead">Одна таблица на год для всех уровней. Каждая закрытая ступень спринта даёт очко, в четвёртом спринте очки удваиваются. Победителей награждает Николай Антипов на годовом мероприятии.</p></div>
   <div class="grid">
-   ${S.lead?'':`<div class="c12 lprz"><div class="lp lp1" style="--a:var(--gold)"><span class="wm" aria-hidden="true">1</span><span class="eyebrow">Чемпион лиги</span><h3>Денежный приз за первое место в таблице года</h3><div class="amt">450<small>тыс. ₽</small></div></div><div class="lp " style="--a:var(--silver)"><span class="wm" aria-hidden="true">2</span><span class="eyebrow">Второе место</span><h3>Денежный приз</h3><div class="amt">350<small>тыс. ₽</small></div></div><div class="lp " style="--a:var(--bronze)"><span class="wm" aria-hidden="true">3</span><span class="eyebrow">Третье место</span><h3>Денежный приз</h3><div class="amt">250<small>тыс. ₽</small></div></div><div class="lp " style="--a:var(--club)"><span class="wm" aria-hidden="true">↑</span><span class="eyebrow">«Прорыв года»</span><h3>Отдельная номинация</h3><div class="amt">100<small>тыс. ₽</small></div></div></div>`}
+   ${S.lead?'':`<div class="c12 lprz"><div class="lp lp1" style="--a:var(--gold)"><span class="wm" aria-hidden="true">1</span><span class="eyebrow">Чемпион лиги</span><div class="amt">300<small>тыс. ₽</small></div></div><div class="lp " style="--a:var(--silver)"><span class="wm" aria-hidden="true">2</span><span class="eyebrow">Второе место</span><div class="amt">250<small>тыс. ₽</small></div></div><div class="lp " style="--a:var(--bronze)"><span class="wm" aria-hidden="true">3</span><span class="eyebrow">Третье место</span><div class="amt">200<small>тыс. ₽</small></div></div></div>`}
    ${S.lead?`<div class="c12 card ltier" style="--lc:var(--champ)"><div class="row sp" style="margin-bottom:6px"><h3 style="margin:0">Моя команда</h3><span class="pill">${tmr.length} участников клуба</span></div>
     <div class="stats s4 tstats"><div><span class="eyebrow">Очки команды</span><div class="num">${tmr.reduce((x,r)=>x+r.t,0)}</div></div><div><span class="eyebrow">Лучшее место</span><div class="num">${Math.min(...tmr.map(r=>r.pos))}<small>из ${lg.length}</small></div></div><div><span class="eyebrow">Объём за год</span><div class="num">${fmt(tmr.reduce((x,r)=>x+r.v1+r.v2,0))}<small>млн ₽</small></div></div><div><span class="eyebrow">Сыграно спринтов</span><div class="num">2<small>из 4</small></div></div></div>
     <ol class="lead5 tlist">${tmr.slice().sort((x,y)=>x.pos-y.pos).map((r,i)=>`<li><span class="pos">${i+1}</span>${ava(inis(r.n),r.l)}<span class="nm2">${r.n}<br><span class="muted small">место в лиге: ${r.pos} из ${lg.length} · спринт I: ${r.a}, спринт II: ${r.b}</span></span><span class="mv ${r.b>r.a?'up':r.b<r.a?'dn':''}" title="Спринт II к спринту I">${r.b>r.a?'▲'+(r.b-r.a):r.b<r.a?'▼'+(r.a-r.b):'—'}</span><b>${r.t}<span class="muted" style="font-weight:400"> ${pl(r.t)}</span></b></li>`).join('')}</ol>
@@ -431,7 +432,7 @@ league(){const lg=league(),tmr=lg.filter(r=>r.tm),pl=n=>n%10===1&&n%100!==11?'о
 levels(){const p=me(),deal=MYDEAL[p.lvl],bg=Math.floor(p.year/100)*100,bo=deal>=100?Math.min(Math.floor(deal/100)*100,1000):0,gold=p.lvl==='gold',nx={out:'bronze',bronze:'silver',silver:'gold',gold:'platinum'}[p.lvl],nl=nextLevel(p),sel=S.lv||(p.lvl==='out'?'bronze':p.lvl),order=['bronze','silver','gold','platinum'],si=order.indexOf(sel);
  const PR=[
  ['Признание',{bronze:['Письмо о вступлении от Николая','Приветственный набор: ручка Parker, ежедневник, картхолдер и бутылка','Статус Bronze на портале','Электронная карточка участника','Поздравление от Николая при переходе на уровень','Поздравление с днём рождения'],silver:['Серебряный значок на лацкан и на портале'],gold:['Золотой значок на лацкан и на портале','Награждение на сцене','Именная награда'],platinum:['Всё, что даёт Gold','Привилегии Platinum клуб объявит отдельно']}],
- ['Доступ и мероприятия',{bronze:['Встреча клуба каждый квартал','Годовое мероприятие клуба'],silver:['Завтраки с управляющими фондов, раз в квартал','Закрытые встречи с управляющими'],gold:['Выездная стратегическая сессия, раз в год','Продуктовый совет по новым фондам'],platinum:[]}],
+ ['Доступ и мероприятия',{bronze:['Встреча клуба каждый квартал','Годовое мероприятие клуба'],silver:['Завтраки с управляющими фондов, раз в квартал','Закрытые встречи с управляющими'],gold:['Обед с топ-менеджментом','Выездная стратегическая сессия, раз в год','Продуктовый совет по новым фондам'],platinum:[]}],
  ['Обучение',{bronze:['Курсы с закрытой аналитикой','Разборы продуктов: одна тема в месяц, онлайн, запись на портале','Семинары с внешними экспертами, раз в месяц'],silver:[],gold:[],platinum:[]}],
  ['Менторство',{bronze:['Ментор: опытный участник клуба. Группа 4–5 человек, раз в месяц'],silver:['Ментор: управляющий фондом или специалист команды фонда. Личная встреча раз в квартал'],gold:['Ментор: руководитель из топ-менеджмента. Личный, на год'],platinum:[]},true]];
  let nNew=0,nAll=0;
@@ -493,7 +494,7 @@ lpriv(){const cur='silver',L=[['bronze','от 500 млн ₽ и от 3 учас�
  return `<div class="stack"><div><span class="eyebrow">Руководителю</span><h1 class="h1">Привилегии</h1><p class="lead">Руководитель получает привилегии за уровень своей команды. Каждый уровень сохраняет всё, что дают предыдущие, и добавляет своё.</p></div>
  <div class="grid">${L.map(l=>{const st=ORD[l[0]]<ORD[cur]?'пройден':l[0]===cur?'уровень вашей команды':'впереди';return `<div class="c4 card ${l[0]===cur?'ltier':''}" style="--lc:${LV[l[0]].c}"><div class="row sp" style="align-items:flex-start"><span class="eyebrow">Команда</span><span class="pill ${l[0]===cur?'ok':'lock'}">${st}</span></div><div class="lname" style="font-size:34px;margin:8px 0 6px;color:${LV[l[0]].c}">${LV[l[0]].n}</div><span class="muted small">${l[1]}</span><ul style="margin:16px 0 0;padding-left:18px;display:grid;gap:9px">${l[2].map(t=>`<li>${t}</li>`).join('')}</ul></div>`}).join('')}</div>
  </div>`},
-rules(){const Q=[['Как попасть в клуб','Привлечь в фонды ЦАИ от 50 млн ₽ с начала календарного года. Считается чистое привлечение: новые для ЦАИ деньги за вычетом выводов. Перевод из продуктов других подразделений и других компаний считается, перевод между фондами ЦАИ не считается. Если клиент вывел деньги при погашении фонда ЦАИ и не вернул их в продукты ЦАИ, эта сумма вычитается.'],['Какие фонды идут в зачёт','ЗПИФ недвижимости «Велнес коллекция», «Промышленные парки», «Складская недвижимость» и фонд «Брэйнбокс».'],['Когда присваивается уровень','Сразу, как только привлечение с начала года дошло до порога: 50 млн ₽ для Bronze, 100 млн ₽ для Silver, 300 млн ₽ для Gold, 1 млрд ₽ для Platinum.'],['Может ли уровень снизиться','В 2027 году нет: уровень только растёт. Как уровни переходят на 2028 год, клуб объявит в четвёртом квартале 2027 года.'],['Есть ли уровень выше Gold','Да, Platinum: от 1 млрд ₽ привлечения за год.'],['За что начисляются баллы','За закрытые ступени спринта: от 15 до 50 тыс. баллов за ступень, до 260 тыс. за спринт. Один балл равен одному рублю на витрине.'],['Можно ли обменять баллы на деньги','Нет. Баллы тратятся только на витрине и другим участникам не передаются.'],['Кто получает призы спринта','Трое участников с наибольшим привлечением за квартал: 250, 150 и 100 тыс. ₽. Призы вручаем на встрече клуба после квартала.'],['Как считаются очки Лиги чемпионов','Очко за каждую закрытую ступень спринта, в четвёртом спринте очки удваиваются. Пример: 4 ступени в первом спринте, 5 во втором, 3 в третьем и 6 в четвёртом дают 4 + 5 + 3 + 6 × 2 = 24 очка. Новичкам очки идут только за спринты, в которых они уже были в клубе. Призы лиги: 450, 350 и 250 тыс. ₽ за первые три места и 100 тыс. ₽ в номинации «Прорыв года».'],['Что видит ИК, который не в клубе','Все разделы портала и свою шкалу до входа в клуб. Баллы, призы и привилегии доступны только участникам.']];
+rules(){const Q=[['Как попасть в клуб','Привлечь в фонды ЦАИ от 50 млн ₽ с начала календарного года. Считается чистое привлечение: новые для ЦАИ деньги за вычетом выводов. Перевод из продуктов других подразделений и других компаний считается, перевод между фондами ЦАИ не считается. Если клиент вывел деньги при погашении фонда ЦАИ и не вернул их в продукты ЦАИ, эта сумма вычитается.'],['Какие фонды идут в зачёт','ЗПИФ недвижимости «Велнес коллекция», «Промышленные парки», «Складская недвижимость» и фонд «Брэйнбокс».'],['Когда присваивается уровень','Сразу, как только привлечение с начала года дошло до порога: 50 млн ₽ для Bronze, 100 млн ₽ для Silver, 300 млн ₽ для Gold, 1 млрд ₽ для Platinum.'],['Может ли уровень снизиться','В 2027 году нет: уровень только растёт. Как уровни переходят на 2028 год, клуб объявит в четвёртом квартале 2027 года.'],['Есть ли уровень выше Gold','Да, Platinum: от 1 млрд ₽ привлечения за год.'],['За что начисляются баллы','За закрытые ступени спринта: от 13 до 43 тыс. баллов за ступень, до 222 тыс. за спринт. Один балл равен одному рублю на витрине.'],['Можно ли обменять баллы на деньги','Нет. Баллы тратятся только на витрине и другим участникам не передаются.'],['Как разыгрываются призы спринта','Три денежных приза, 250, 200 и 150 тыс. ₽, разыгрываются по итогам квартала. Начиная со второй ступени каждая закрытая ступень даёт один шанс: имя участника ещё раз попадает в общую корзину. За спринт можно получить до 7 шансов. Призы вручаем на встрече клуба после квартала.'],['Как считаются очки Лиги чемпионов','Очко за каждую закрытую ступень спринта, в четвёртом спринте очки удваиваются. Пример: 4 ступени в первом спринте, 5 во втором, 3 в третьем и 6 в четвёртом дают 4 + 5 + 3 + 6 × 2 = 24 очка. Новичкам очки идут только за спринты, в которых они уже были в клубе. Призы лиги: 300, 250 и 200 тыс. ₽ за первые три места.'],['Что видит ИК, который не в клубе','Все разделы портала и свою шкалу до входа в клуб. Баллы, призы и привилегии доступны только участникам.']];
  return `<div class="stack"><div><span class="eyebrow">Как это считается</span><h1 class="h1">Правила клуба</h1></div>
  <div class="card">${Q.map((q,i)=>`<details ${i===Q.length-1?'style="border:0;padding-bottom:0"':''}><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')}</div>
  <div class="grid"><div class="c6 card"><h3>Ступени спринта</h3><div class="tw"><table><tr><th>Ступень</th><th>С начала квартала</th><th>Награда</th></tr>${STEPS.map((s,i)=>`<tr><td>${i+1}</td><td>${CUM[i]} млн ₽</td><td>${fmt(REW[i])} баллов, 1 очко лиги${i===7?', знак спринта':''}</td></tr>`).join('')}</table></div></div>
